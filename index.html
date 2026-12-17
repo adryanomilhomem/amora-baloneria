@@ -8,7 +8,7 @@
 <style>
 :root{--vinho:#5B1F4A;--rosa:#C2457F;--fundo:#FFF8FB;--borda:#EBD3E0;--texto:#2B1A25;--mudo:#7A6572;--zap:#25D366}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5;padding-bottom:110px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5;padding-bottom:170px}
 header{background:var(--vinho);color:#fff;padding:22px 16px;text-align:center}
 header h1{margin:0;font-size:1.5rem}header p{margin:6px 0 0;opacity:.9}
 main{max-width:980px;margin:0 auto;padding:8px 16px}
@@ -68,50 +68,82 @@ footer .tot small{display:block;color:var(--mudo);font-size:.75rem}footer .tot b
 .resumo{margin:0;padding:0;list-style:none}
 .resumo li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f3e6ee;font-size:.92rem}
 .resumo li span:first-child{color:var(--mudo);flex:0 0 auto}
-.resumo li span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}
-.resumo li.tt span:last-child{color:var(--vinho);font-size:1.1rem}
+.resumo li span:nth-child(2){flex:1;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.resumo li.tt span:nth-child(2){color:var(--vinho);font-size:1.1rem}
 .aviso-conf{background:#fdeaf3;border:1px solid var(--rosa);border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:.9rem}
+.passos li{cursor:pointer}
+.passos li.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.passos li.on b{background:#fff;color:var(--rosa)}
+.passos li.ok b{background:var(--vinho)}
+.resumo li{align-items:center}
+.resumo li .alt{flex:0 0 auto;border:1.5px solid var(--rosa);background:#fff;color:var(--rosa);border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;padding:4px 12px;cursor:pointer}
+.dest{outline:3px solid var(--rosa);outline-offset:4px;border-radius:14px;transition:outline-color .4s}
+.acoes{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#enviar{width:100%;font-size:1.05rem;padding:15px 22px}
+#revisar{background:var(--rosa);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:700;padding:13px 22px;cursor:pointer}
+.sec-b{background:#fff;color:var(--mudo);border:1.5px solid var(--borda);border-radius:999px;font:inherit;font-weight:600;padding:11px 18px;cursor:pointer}
+.sec-b.perigo{border-color:#b3261e;color:#b3261e}
+footer .tot .pa{display:block;color:var(--rosa);font-size:.78rem;font-weight:700}
+.cont{display:block;font-size:.8rem;color:var(--mudo);margin:4px 0 0}
+.cont.mais{color:#b3261e;font-weight:700}
+.alerta-car{background:#fff4e5;border:1.5px solid #e0952b;border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:.9rem;color:#5c3b00}
+.resumo li.mais span:nth-child(2){color:#b3261e}
+.trava{margin:16px 0 0;padding:10px 14px;border-radius:10px;font-size:.9rem;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trava.lock{background:#f1e9ee;border:1.5px dashed #8a6d7e;color:#4a3a44}
+.trava.falta{background:#fff4e5;border:1.5px solid #e0952b;color:#5c3b00}
+.trava.pronto{background:#e8f6ee;border:1.5px solid #2e9d5b;color:#185a35}
+.trava.opc{background:#eef2fb;border:1.5px solid #8aa0d6;color:#2b3a66}
+.trava button{border:1.5px solid currentColor;background:#fff;color:inherit;border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;padding:4px 12px;cursor:pointer}
+section.bloq{opacity:.42;filter:grayscale(.4);user-select:none}
+section.atual{border-color:var(--rosa);box-shadow:0 0 0 3px #f6c9dd}
+#revisar.off{opacity:.55}
+footer .falta{display:block;font-size:.74rem;color:#8a5a00;font-weight:600;max-width:210px;line-height:1.25}
+.passos li.ok b{font-size:.95rem}
 .tam{margin-top:10px}.tam summary{cursor:pointer;font-weight:700;color:#5B1F4A}.tam svg{width:100%;max-width:420px;display:block;margin:8px auto}
 </style>
 </head>
 <body>
 <header><h1>Monte seu arranjo</h1><p>Amora Baloneria · Cuiabá/MT</p></header>
 <main>
-<ol class="passos" aria-label="Como pedir em 4 passos"><li><b>1</b>Escolha</li><li><b>2</b>Personalize</li><li><b>3</b>Preencha</li><li><b>4</b>Envie no WhatsApp</li></ol>
-<section><h2>Passo 1 · Escolha o arranjo</h2><p class="dica">Toque no arranjo que você mais gostou. Quando escolher, as próximas etapas aparecem logo abaixo.</p>
-<div class="arranjos" id="arranjos"></div>
+<ol class="passos" aria-label="Como pedir em 4 passos"><li data-p="1" data-alvo="s-arr"><b>1</b>Escolha</li><li data-p="2" data-alvo="s-cores"><b>2</b>Personalize</li><li data-p="3" data-alvo="s-dados"><b>3</b>Preencha</li><li data-p="4" data-alvo="s-resumo"><b>4</b>Envie no WhatsApp</li></ol>
+<section id="s-arr"><h2>Passo 1 · Escolha o arranjo</h2><p class="dica">Toque no arranjo que você mais gostou. Quando escolher, as próximas etapas aparecem logo abaixo.</p>
+<div class="arranjos" id="arranjos"></div><p class="erro" id="erro0" role="alert"></p>
 <p class="aviso">Foto de exemplo. O seu terá o nome que você escolher. Haste inclusa nos arranjos "na haste".</p>
 <details class="tam"><summary>Ver os tamanhos de bolha</summary><div id="tam-svg"></div><p class="aviso">Ilustração em escala. A Amora usa a bolha de 18" (45 cm) e a de 24" (60 cm) nos arranjos.</p></details></section>
 
-<section id="s-cores" hidden><h2>Passo 2 · Personalize: as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><b>Formato do metalizado:</b></p><div class="chips" id="chips-formato"></div></div>
+<section id="s-cores"><h2>Passo 2 · Personalize: as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><b>Formato do metalizado:</b></p><div class="chips" id="chips-formato"></div></div>
 <div id="bloco-metal" hidden>
 <p class="dica" id="dica-metal"><b>Balão metalizado redondo:</b> escolha 1 cor.</p><div class="chips" id="chips-metal"></div></div>
 <div id="bloco-latex"><p class="dica" id="dica-latex" style="margin-top:14px"></p><div class="chips" id="chips-latex"></div>
 <p class="contador" id="contador"></p></div>
+<button type="button" class="sec-b" id="comb-cores" style="margin-top:12px">Prefiro combinar as cores com a Jaque</button>
 <div class="tira" id="tira"></div>
 <p class="aviso">Bolinha com anel cinza: cor aproximada (ainda sem foto do balão real). Pode escolher do mesmo jeito; a Amora confirma o tom com você no WhatsApp. As cores podem variar um pouquinho da tela.</p></section>
 
-<section id="s-frase" hidden><h2>Passo 2 · Personalize: nome ou frase</h2><p class="dica">Escreva do jeito que quer ver no balão. Se ainda não sabe, deixe em branco e combine com a Jaque.</p>
-<label for="frase">Nome ou frase</label><input type="text" id="frase" maxlength="60" placeholder="Ex.: Feliz aniversário, Ana!">
+<section id="s-frase"><h2>Passo 2 · Personalize: nome ou frase</h2><p class="dica">Escreva do jeito que quer ver no balão, com até 20 caracteres (letras, espaços e pontuação contam). Se ainda não sabe, deixe em branco e combine com a Jaque.</p>
+<label for="frase">Nome ou frase</label><input type="text" id="frase" maxlength="60" placeholder="Ex.: Feliz aniversário, Ana!"><small class="cont" id="c-frase">0 de 20 caracteres</small><button type="button" class="sec-b" id="comb-frase" style="margin-top:10px">Ainda não sei: combinar a frase com a Jaque</button>
 <div class="linha"><div>Frase ou nome a mais<br><small>+ R$ 18,00 cada</small></div><div class="step"><button type="button" data-extra="-1" aria-label="Tirar uma frase">−</button><span id="n-extra">0</span><button type="button" data-extra="1" aria-label="Colocar mais uma frase">+</button></div></div>
-<div id="extras"></div></section>
+<div id="extras"></div><p class="alerta-car" id="al-car" role="alert" hidden></p></section>
 
-<section id="s-add" hidden><h2>Passo 2 · Personalize: adicionais</h2><p class="dica">Use o + e o − para pôr ou tirar. A base já está incluída no preço. Se não quer nada a mais, é só seguir.</p><div id="adicionais"></div>
+<section id="s-add"><h2>Passo 2 · Personalize: adicionais</h2><p class="dica">Use o + e o − para pôr ou tirar. A base já está incluída no preço. Se não quer nada a mais, é só seguir.</p><div id="adicionais"></div>
 <p class="dica" style="margin-top:8px">Exemplos de látex com confete:</p><div class="confetes" id="confetes"></div></section>
 
-<section id="s-dados" hidden><h2>Passo 3 · Preencha seus dados</h2><p class="dica">É para a Jaque saber quem é você e quando precisa. Só o nome é obrigatório (e o endereço, se for entrega).</p>
+<section id="s-dados"><h2>Passo 3 · Preencha seus dados</h2><p class="dica">É para a Jaque saber quem é você e quando precisa. Só o nome é obrigatório (e o endereço, se for entrega).</p>
 <label for="nome">Seu nome</label><input type="text" id="nome" maxlength="60" autocomplete="name">
 <label for="data">Data do evento</label><input type="date" id="data">
 <label>Retirada ou entrega?</label><div class="opcoes"><label><input type="radio" name="ent" value="Retirar" checked> Vou retirar</label><label><input type="radio" name="ent" value="Entrega"> Entrega</label></div>
 <div id="bl-end" hidden><label for="end">Endereço de entrega</label><input type="text" id="end" maxlength="140"><p class="dica">A taxa de entrega a Jaque confirma no WhatsApp.</p></div>
 <label for="obs">Observação (opcional)</label><textarea id="obs" maxlength="300"></textarea>
 <p class="erro" id="erro" role="alert"></p></section>
-<section id="s-resumo" hidden><h2>Passo 4 · Confira e envie no WhatsApp</h2><p class="dica">Veja se está tudo certo. Depois toque em "Enviar no WhatsApp", lá embaixo.</p>
-<ul class="resumo" id="resumo"></ul>
-<p class="aviso-conf"><b>Importante:</b> o pedido só é confirmado quando a Jaque responder no WhatsApp. Ela confere preço, cores e entrega com você.</p></section>
+<section id="s-resumo"><h2>Passo 4 · Confira e envie no WhatsApp</h2><p class="dica">Veja se está tudo certo. Para mudar qualquer coisa, toque em "Alterar" na linha. Nada é enviado antes de você tocar em "Enviar no WhatsApp".</p>
+<ul class="resumo" id="resumo"></ul><p class="alerta-car" id="al-car2" role="alert" hidden></p>
+<p class="aviso-conf"><b>Importante:</b> o pedido só é confirmado quando a Jaque responder no WhatsApp. Ela confere preço, cores e entrega com você.</p>
+<div class="acoes"><button type="button" id="enviar">Enviar no WhatsApp</button>
+<p class="dica" style="margin:0;text-align:center">O WhatsApp abre com a mensagem pronta. Você ainda pode ler e mudar o texto antes de mandar.</p>
+<button type="button" class="sec-b" id="recomecar">Recomeçar do zero</button></div></section>
 <p class="nota">Preços e cores sujeitos a confirmação da Amora Baloneria no WhatsApp.</p>
 </main>
-<footer><div class="tot"><small>Total</small><b id="total">R$ 0,00</b></div><button type="button" id="enviar">Enviar no WhatsApp</button></footer>
+<footer><div class="tot"><small class="pa" id="pa">Passo 1 de 4 · Escolha</small><small class="falta" id="falta"></small><small>Total</small><b id="total">R$ 0,00</b></div><button type="button" id="revisar">Revisar e enviar</button></footer>
 
 <script>
 const D={"latex": [{"id": "cristal", "nome": "Cristal", "hex": "#e9f3f7", "rec": "fotos/rec/l-cristal.jpg", "aprox": true}, {"id": "branco", "nome": "Branco", "hex": "#F3EFE7", "foto": "fotos/branco.jpg", "exemplo": false, "rec": "fotos/rec/l-branco.jpg"}, {"id": "marfim", "nome": "Marfim", "hex": "#EFE2C0", "foto": "fotos/marfim.jpg", "exemplo": false, "rec": "fotos/rec/l-marfim.jpg"}, {"id": "pele", "nome": "Pele", "hex": "#f3c9a8", "rec": "fotos/rec/l-pele.jpg", "aprox": true}, {"id": "tangerina", "nome": "Tangerina", "hex": "#ff9a3c", "rec": "fotos/rec/l-tangerina.jpg", "aprox": true}, {"id": "laranja", "nome": "Laranja", "hex": "#f26b1d", "foto": "fotos/laranja.jpg", "exemplo": false, "rec": "fotos/rec/l-laranja.jpg"}, {"id": "amarelo-ouro", "nome": "Amarelo Ouro", "hex": "#f2b705", "foto": "fotos/amarelo-ouro.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo-ouro.jpg"}, {"id": "amarelo", "nome": "Amarelo", "hex": "#ffe14d", "foto": "fotos/amarelo.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo.jpg"}, {"id": "vermelho", "nome": "Vermelho", "hex": "#C2282E", "foto": "fotos/vermelho.jpg", "exemplo": false, "rec": "fotos/rec/l-vermelho.jpg"}, {"id": "vermelho-rubi", "nome": "Vermelho Rubi", "hex": "#a8102e", "rec": "fotos/rec/l-vermelho-rubi.jpg", "aprox": true}, {"id": "vinho", "nome": "Vinho", "hex": "#601D20", "foto": "fotos/vinho.jpg", "exemplo": false, "rec": "fotos/rec/l-vinho.jpg"}, {"id": "salmao", "nome": "Salmão", "hex": "#EDA67F", "foto": "fotos/salmao.jpg", "exemplo": false, "rec": "fotos/rec/l-salmao.jpg"}, {"id": "rosa-maravilha", "nome": "Rosa Maravilha", "hex": "#f06aa5", "rec": "fotos/rec/l-rosa-maravilha.jpg", "aprox": true}, {"id": "rosa-pink", "nome": "Rosa Pink", "hex": "#E0568A", "foto": "fotos/rosa-pink.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-pink.jpg"}, {"id": "rosa", "nome": "Rosa", "hex": "#f7a1c4", "foto": "fotos/rosa.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa.jpg"}, {"id": "rosa-claro", "nome": "Rosa Claro", "hex": "#F2B8CC", "foto": "fotos/rosa-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-claro.jpg"}, {"id": "fucsia", "nome": "Fúcsia", "hex": "#d1197c", "foto": "fotos/fucsia.jpg", "exemplo": false, "rec": "fotos/rec/l-fucsia.jpg"}, {"id": "verde-claro", "nome": "Verde Claro", "hex": "#a6e3a1", "rec": "fotos/rec/l-verde-claro.jpg", "aprox": true}, {"id": "verde-lima", "nome": "Verde Lima", "hex": "#9bd22a", "foto": "fotos/verde-lima.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-lima.jpg"}, {"id": "verde-folha", "nome": "Verde Folha", "hex": "#3fa34d", "rec": "fotos/rec/l-verde-folha.jpg", "aprox": true}, {"id": "verde", "nome": "Verde", "hex": "#1f8a3b", "rec": "fotos/rec/l-verde.jpg", "aprox": true}, {"id": "verde-musgo", "nome": "Verde Musgo", "hex": "#5b6b2e", "foto": "fotos/verde-musgo.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-musgo.jpg"}, {"id": "azul-celeste", "nome": "Azul Celeste", "hex": "#a9d8f5", "rec": "fotos/rec/l-azul-celeste.jpg", "aprox": true}, {"id": "azul-claro", "nome": "Azul Claro", "hex": "#5DB0DA", "foto": "fotos/azul-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-claro.jpg"}, {"id": "azul-turquesa", "nome": "Azul Turquesa", "hex": "#4DB4AA", "foto": "fotos/azul-turquesa.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-turquesa.jpg"}, {"id": "azul", "nome": "Azul", "hex": "#052086", "foto": "fotos/azul.jpg", "exemplo": false, "rec": "fotos/rec/l-azul.jpg"}, {"id": "azul-marinho", "nome": "Azul Marinho", "hex": "#0A1D3B", "foto": "fotos/azul-marinho.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-marinho.jpg"}, {"id": "lilas", "nome": "Lilás", "hex": "#B9A3DB", "foto": "fotos/lilas.jpg", "exemplo": false, "rec": "fotos/rec/l-lilas.jpg"}, {"id": "roxo", "nome": "Roxo", "hex": "#6b2fa3", "rec": "fotos/rec/l-roxo.jpg", "aprox": true}, {"id": "preto", "nome": "Preto", "hex": "#1F1F1F", "foto": "fotos/preto.jpg", "exemplo": false, "rec": "fotos/rec/l-preto.jpg"}, {"id": "marrom", "nome": "Marrom", "hex": "#6b3f22", "rec": "fotos/rec/l-marrom.jpg", "aprox": true}, {"id": "caramelo", "nome": "Caramelo", "hex": "#c27a3a", "rec": "fotos/rec/l-caramelo.jpg", "aprox": true}], "metal": [{"id": "m-prata", "nome": "Prata", "hex": "#B9BEC6", "rec": "fotos/rec/m-m-prata.jpg", "aprox": true}, {"id": "m-dourado", "nome": "Dourado", "hex": "#C9A24A", "foto": "fotos/m-dourado.jpg", "exemplo": false, "rec": "fotos/rec/m-m-dourado.jpg"}, {"id": "m-azul-claro", "nome": "Azul claro", "hex": "#6FA8DC", "rec": "fotos/rec/m-m-azul-claro.jpg", "aprox": true}, {"id": "m-verde-agua", "nome": "Verde-água", "hex": "#3FB3A6", "rec": "fotos/rec/m-m-verde-agua.jpg", "aprox": true}, {"id": "m-magenta", "nome": "Magenta", "hex": "#c8207a", "foto": "fotos/m-magenta.jpg", "exemplo": false, "rec": "fotos/rec/m-m-magenta.jpg"}, {"id": "m-cobre", "nome": "Cobre", "hex": "#B87064", "foto": "fotos/m-cobre.jpg", "exemplo": false, "rec": "fotos/rec/m-m-cobre.jpg"}, {"id": "m-roxo", "nome": "Roxo", "hex": "#5E3F92", "foto": "fotos/m-roxo.jpg", "exemplo": false, "rec": "fotos/rec/m-m-roxo.jpg"}, {"id": "m-champanhe", "nome": "Champanhe", "hex": "#e6cfa6", "foto": "fotos/m-champanhe.jpg", "exemplo": false, "rec": "fotos/rec/m-m-champanhe.jpg"}, {"id": "m-azul", "nome": "Azul", "hex": "#1F5FAD", "foto": "fotos/m-azul.jpg", "exemplo": true, "rec": "fotos/rec/m-m-azul.jpg"}, {"id": "m-pink", "nome": "Pink", "hex": "#E0568A", "foto": "fotos/m-pink.jpg", "exemplo": true, "rec": "fotos/rec/m-m-pink.jpg"}, {"id": "m-verde", "nome": "Verde", "hex": "#1E7A5A", "rec": "fotos/rec/m-m-verde.jpg", "aprox": true}], "arranjos": [{"id": "celebre-m", "nome": "Celebre M", "preco": 89.9, "desc": "Bolha 18\" com base menor, sem mini balões. 40 cm", "foto": "fotos/celebre-m.jpg", "tipo": "mesa"}, {"id": "celebre-g", "nome": "Celebre G", "preco": 105, "desc": "Bolha 18\" com base especial", "foto": "fotos/celebre-g.jpg", "tipo": "mesa"}, {"id": "celebre-shine", "nome": "Celebre Shine", "preco": 130, "desc": "Bolha 24\" com base especial e mini balões", "foto": "fotos/celebre-shine.jpg", "tipo": "mesa"}, {"id": "alegra", "nome": "Arranjo Alegra", "preco": 170, "desc": "1 metalizado personalizado + 3 látex lisos + 1 látex com confete, base inclusa", "foto": "fotos/alegra.jpg", "tipo": "flu"}, {"id": "flu-bolha18", "nome": "Bolha 18\" flutuante", "preco": 95, "desc": "Balão bolha personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha18.jpg", "tipo": "flu"}, {"id": "flu-bolha24", "nome": "Bolha 24\" flutuante", "preco": 130, "desc": "Balão bolha grande personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha24.jpg", "tipo": "flu"}, {"id": "flu-metal", "nome": "Metalizado 18\" flutuante", "preco": 65, "desc": "Balão metalizado personalizado (até 6 palavras). Redondo, coração ou estrela", "foto": "fotos/flu-metal.jpg", "tipo": "flu", "metal": true}, {"id": "haste-bolha18", "nome": "Bolha 18\" na haste", "preco": 105, "desc": "Bolha 18\" (R$ 95,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}, {"id": "haste-bolha24", "nome": "Bolha 24\" na haste", "preco": 140, "desc": "Bolha 24\" (R$ 130,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}], "confete": ["fotos/confete-rosa.jpg", "fotos/confete-azul.jpg", "fotos/confete-prata.jpg", "fotos/confete-rosegold.jpg"]};
@@ -119,7 +151,7 @@ const WHATS="5565999737488";
 const ADD=[{id:"latex",n:"Látex liso",p:25},{id:"confete",n:"Látex com confete",p:35},{id:"mini",n:"Mini bolha com brilho",p:5},{id:"laco",n:"Laço",p:5},{id:"haste",n:"Haste",p:10}];
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const $=id=>document.getElementById(id);
-const S={arr:null,metal:null,fmt:"redondo",latex:[],extra:0,add:{}};
+const S={arr:null,metal:null,fmt:"redondo",latex:[],extra:0,add:{},corCombinar:false,fraseCombinar:false};
 ADD.forEach(a=>S.add[a.id]=0);
 const porId=(l,i)=>l.find(c=>c.id===i);
 const cur=()=>S.arr?porId(D.arranjos,S.arr):null;
@@ -177,11 +209,9 @@ function render(){
  const GR={mesa:"Arranjos de mesa",flu:"Flutuantes",haste:"Na haste"};let ult="";
  D.arranjos.forEach(a=>{if(a.tipo!==ult){ult=a.tipo;const h=document.createElement("h3");h.className="grp";h.textContent=GR[a.tipo];$("arranjos").appendChild(h)}const b=document.createElement("button");b.type="button";b.className="cartao";b.setAttribute("aria-pressed",S.arr===a.id);
   b.innerHTML='<img src="'+a.foto+'" alt="'+a.nome+'" loading="lazy"><div class="info"><b>'+a.nome+'</b><span class="preco">'+brl(a.preco)+'</span><br><small>'+a.desc+'</small></div>';
-  b.onclick=()=>{S.arr=a.id;if(!(a.id==="alegra"||a.metal))S.metal=null;S.latex=[];S.fmt="redondo";if(a.tipo==="haste")S.add.haste=0;render()};$("arranjos").appendChild(b)});
+  b.onclick=()=>{$("erro0").textContent="";S.arr=a.id;if(!(a.id==="alegra"||a.metal))S.metal=null;S.latex=[];S.fmt="redondo";S.corCombinar=false;if(a.tipo==="haste")S.add.haste=0;render()};$("arranjos").appendChild(b)});
  const has=!!S.arr,A=cur(),alegra=S.arr==="alegra",fm=!!(A&&A.metal),usaMetal=alegra||fm;
- ["s-cores","s-frase","s-add","s-dados","s-resumo"].forEach(i=>$(i).hidden=!has);
- if(!has){totalizar();return}
- $("bloco-metal").hidden=!usaMetal;$("bloco-latex").hidden=fm;$("bloco-formato").hidden=!fm;
+ $("bloco-metal").hidden=has&&!usaMetal;$("bloco-latex").hidden=fm;$("bloco-formato").hidden=!fm;
  $("dica-metal").innerHTML=fm?"<b>Cor do metalizado:</b> escolha 1 cor. Toque de novo para tirar. A Jaque confirma se a cor existe nesse formato.":"<b>Balão metalizado redondo:</b> escolha 1 cor. Toque de novo para tirar.";
  $("chips-formato").innerHTML="";FMT.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",S.fmt===f.id);const m=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");const id="q"+f.id;
   b.innerHTML='<svg width="44" height="44" viewBox="-1.15 -1.15 2.3 2.3"><defs><clipPath id="'+id+'"><path d="'+PATH[f.id]+'"/></clipPath></defs><path d="'+PATH[f.id]+'" fill="'+m.hex+'"/>'+(m.rec?'<image href="'+m.rec+'" x="-1" y="-1" width="2" height="2" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>':"")+'<path d="'+PATH[f.id]+'" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".05"/></svg>'+f.nome;
@@ -199,7 +229,7 @@ function render(){
   else{f.innerHTML='<div class="sem">foto em breve</div><figcaption>'+c.nome+'</figcaption>'}t.appendChild(f)});
  $("n-extra").textContent=S.extra;
  const ex=$("extras");const old=[...ex.querySelectorAll("input")].map(i=>i.value);ex.innerHTML="";
- for(let i=0;i<S.extra;i++){const l=document.createElement("label");l.textContent="Frase ou nome extra "+(i+1);const inp=document.createElement("input");inp.type="text";inp.maxLength=60;inp.value=old[i]||"";inp.className="extra-in";ex.appendChild(l);ex.appendChild(inp)}
+ for(let i=0;i<S.extra;i++){const l=document.createElement("label");l.textContent="Frase ou nome extra "+(i+1);const inp=document.createElement("input");inp.type="text";inp.maxLength=60;inp.value=old[i]||"";inp.className="extra-in";const cc=document.createElement("small");cc.className="cont";ex.appendChild(l);ex.appendChild(inp);ex.appendChild(cc)}
  const ad=$("adicionais");ad.innerHTML="";
  addList().forEach(a=>{const r=document.createElement("div");r.className="linha";r.innerHTML='<div>'+a.n+'<br><small>'+brl(a.p)+' cada</small></div><div class="step"><button type="button" aria-label="Tirar '+a.n+'">−</button><span>'+S.add[a.id]+'</span><button type="button" aria-label="Colocar '+a.n+'">+</button></div>';
   const [m,p]=r.querySelectorAll("button");m.onclick=()=>{S.add[a.id]=Math.max(0,S.add[a.id]-1);render()};p.onclick=()=>{S.add[a.id]++;render()};ad.appendChild(r)});
@@ -208,28 +238,93 @@ function total(){if(!S.arr)return 0;let t=porId(D.arranjos,S.arr).preco+S.extra*
 function resumo(){const u=$("resumo");u.innerHTML="";if(!S.arr)return;
  const a=porId(D.arranjos,S.arr),A=cur();const L=[];
  const nm=l=>l.map(i=>porId(D.latex,i).nome).join(", ")||"a combinar";
- L.push(["Arranjo",a.nome+" ("+brl(a.preco)+")"]);
- if(S.arr==="alegra")L.push(["Metalizado redondo",S.metal?porId(D.metal,S.metal).nome:"a combinar"]);
- if(A.metal){L.push(["Formato",FMT.find(f=>f.id===S.fmt).nome]);L.push(["Cor do metalizado",S.metal?porId(D.metal,S.metal).nome:"a combinar"])}
- else L.push([S.arr==="alegra"?"Cores de látex":"Cores dos detalhes",nm(S.latex)]);
- L.push(["Nome ou frase",$("frase").value.trim()||"a combinar"]);
- [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push(["Frase extra "+(n+1),i.value.trim()])});
- if(S.extra)L.push(["Frases a mais",S.extra+" (+ "+brl(S.extra*18)+")"]);
- const ads=addList().filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);L.push(["Adicionais",ads.join(", ")||"nenhum"]);
+ L.push(["Arranjo",a.nome+" ("+brl(a.preco)+")","s-arr"]);
+ if(S.arr==="alegra")L.push(["Metalizado redondo",S.metal?porId(D.metal,S.metal).nome:"a combinar","s-cores"]);
+ if(A.metal){L.push(["Formato",FMT.find(f=>f.id===S.fmt).nome,"s-cores"]);L.push(["Cor do metalizado",S.metal?porId(D.metal,S.metal).nome:"a combinar","s-cores"])}
+ else L.push([S.arr==="alegra"?"Cores de látex":"Cores dos detalhes",nm(S.latex),"s-cores"]);
+ L.push(["Nome ou frase",$("frase").value.trim()||"a combinar","s-frase"]);
+ [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push(["Frase extra "+(n+1),i.value.trim(),"s-frase"])});
+ if(S.extra)L.push(["Frases a mais",S.extra+" (+ "+brl(S.extra*18)+")","s-frase"]);
+ const ads=addList().filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);L.push(["Adicionais",ads.join(", ")||"nenhum","s-add"]);
  const ent=document.querySelector("input[name=ent]:checked").value;
- L.push(["Retirada ou entrega",ent==="Entrega"?"Entrega"+($("end").value.trim()?": "+$("end").value.trim():" (falta o endereço)"):"Vou retirar"]);
- L.push(["Seu nome",$("nome").value.trim()||"(falta preencher)"]);
- L.push(["Data do evento",$("data").value?$("data").value.split("-").reverse().join("/"):"a combinar"]);
+ L.push(["Retirada ou entrega",ent==="Entrega"?"Entrega"+($("end").value.trim()?": "+$("end").value.trim():" (falta o endereço)"):"Vou retirar","s-dados"]);
+ L.push(["Seu nome",$("nome").value.trim()||"(falta preencher)","s-dados"]);
+ L.push(["Data do evento",$("data").value?$("data").value.split("-").reverse().join("/"):"a combinar","s-dados"]);
  L.push(["Total",brl(total())]);
- L.forEach(([k,v],n)=>{const li=document.createElement("li");if(n===L.length-1)li.className="tt";const x=document.createElement("span");x.textContent=k;const y=document.createElement("span");y.textContent=v;li.appendChild(x);li.appendChild(y);u.appendChild(li)})}
-function totalizar(){$("total").textContent=brl(total());resumo()}
-document.addEventListener("input",()=>{if(S.arr)resumo()});
-document.addEventListener("change",()=>{if(S.arr)resumo()});
+ L.forEach(([k,v,alvo],n)=>{const li=document.createElement("li");if(n===L.length-1)li.className="tt";const x=document.createElement("span");x.textContent=k;const y=document.createElement("span");y.textContent=v;li.appendChild(x);li.appendChild(y);
+  if(alvo){const b=document.createElement("button");b.type="button";b.className="alt";b.textContent="Alterar";b.setAttribute("aria-label","Alterar: "+k);b.onclick=()=>ir(alvo);li.appendChild(b)}
+  u.appendChild(li)})}
+const LIM=20;
+function textos(){const T=[];const f=$("frase").value.trim();if(f)T.push({rot:"Frase",txt:f});
+ [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{const v=i.value.trim();if(v)T.push({rot:"Frase extra "+(n+1),txt:v})});return T}
+function atualizarCar(){
+ const cont=(el,v)=>{const n=v.trim().length;el.textContent=n+" de "+LIM+" caracteres"+(n>LIM?" · acima do limite":"");el.classList.toggle("mais",n>LIM)};
+ cont($("c-frase"),$("frase").value);
+ document.querySelectorAll(".extra-in").forEach(i=>{const c=i.nextElementSibling;if(c&&c.classList.contains("cont"))cont(c,i.value)});
+ const ex=textos().filter(t=>t.txt.length>LIM);
+ const msg=ex.length?"Atenção: "+ex.map(t=>t.rot.toLowerCase()+" com "+t.txt.length+" caracteres").join("; ")+". Textos com mais de "+LIM+" caracteres ficam sujeitos à análise da Jaque, que confirma com você no WhatsApp antes de fechar o pedido.":"";
+ ["al-car","al-car2"].forEach(id=>{const e=$(id);e.textContent=msg;e.hidden=!msg});
+ document.querySelectorAll("#resumo li").forEach(li=>{const k=li.firstChild&&li.firstChild.textContent;const T=textos();const t=T.find(x=>x.rot===k||(k==="Nome ou frase"&&x.rot==="Frase"));li.classList.toggle("mais",!!(t&&t.txt.length>LIM))})}
+function faltas(){const F={};
+ if(!S.arr)F.arr="escolher o arranjo";
+ else{const A=cur(),nm=!!A.metal||S.arr==="alegra",nl=!A.metal,m=[];
+  if(nm&&!S.metal)m.push("a cor do metalizado");if(nl&&S.latex.length<1)m.push("pelo menos 1 cor de látex");
+  if(m.length&&!S.corCombinar)F.cores="escolher "+m.join(" e ")+' (ou tocar em "combinar com a Jaque")'}
+ if(!$("frase").value.trim()&&!S.fraseCombinar)F.frase='escrever o nome ou a frase (ou tocar em "combinar com a Jaque")';
+ const ent=document.querySelector("input[name=ent]:checked").value,m2=[];
+ if(!$("nome").value.trim())m2.push("o seu nome");if(ent==="Entrega"&&!$("end").value.trim())m2.push("o endereço de entrega");
+ if(m2.length)F.dados="preencher "+m2.join(" e ");
+ return F}
+const ORD=[["s-arr","arr"],["s-cores","cores"],["s-frase","frase"],["s-dados","dados"]];
+function banner(id,tipo,msg,alvo){let b=document.getElementById("t-"+id);
+ if(!b){b=document.createElement("div");b.id="t-"+id;b.setAttribute("role","status");$(id).parentNode.insertBefore(b,$(id))}
+ b.className="trava "+tipo;b.textContent="";const sp=document.createElement("span");sp.textContent=msg;b.appendChild(sp);
+ if(alvo){const bt=document.createElement("button");bt.type="button";bt.textContent="Ir para o que falta";bt.onclick=()=>ir(alvo);b.appendChild(bt)}}
+function travas(){const F=faltas();
+ const bloq=up=>{for(const [id,k] of ORD){if(k===up)break;if(F[k])return [id,F[k]]}return null};
+ const cfg=[["s-cores","cores"],["s-frase","frase"],["s-add","dados"],["s-dados","dados"],["s-resumo",null]];
+ cfg.forEach(([id,up])=>{const sec=$(id),b=bloq(up);sec.classList.toggle("bloq",!!b);sec.inert=!!b;
+  if(b)banner(id,"lock","🔒 Etapa bloqueada. Falta "+b[1]+".",b[0]);
+  else if(id==="s-cores")F.cores?banner(id,"falta","Falta para continuar: "+F.cores+"."):banner(id,"pronto","✓ Cores prontas. Pode ir para o próximo passo.");
+  else if(id==="s-frase")F.frase?banner(id,"falta","Falta para continuar: "+F.frase+"."):banner(id,"pronto","✓ Nome ou frase pronto. Pode seguir.");
+  else if(id==="s-add")banner(id,"opc","Opcional: se não quer nada a mais, pode pular esta parte.");
+  else if(id==="s-dados")F.dados?banner(id,"falta","Falta para continuar: "+F.dados+"."):banner(id,"pronto","✓ Dados prontos. Pode conferir o pedido.");
+  else banner(id,"pronto","✓ Tudo pronto! Confira abaixo e toque em Enviar no WhatsApp.")});
+ F.arr?banner("s-arr","falta","Falta para começar: escolher o arranjo."):banner("s-arr","pronto","✓ Arranjo escolhido. Siga para o Passo 2.");
+ const prim=ORD.find(([id,k])=>F[k]);
+ ["s-arr","s-cores","s-frase","s-dados"].forEach(id=>$(id).classList.toggle("atual",!!prim&&prim[0]===id));
+ $("falta").textContent=prim?"Falta: "+F[prim[1]]:"Tudo pronto. Toque em Revisar e enviar.";
+ $("revisar").classList.toggle("off",!!prim);
+ $("comb-cores").textContent=S.corCombinar?"✓ Cores a combinar com a Jaque (toque para desfazer)":"Prefiro combinar as cores com a Jaque";
+ $("comb-frase").textContent=S.fraseCombinar?"✓ Frase a combinar com a Jaque (toque para desfazer)":"Ainda não sei: combinar a frase com a Jaque";
+ return prim}
+function totalizar(){$("total").textContent=brl(total());resumo();atualizarCar();travas();setTimeout(passoAtual,50)}
+function ir(id){const e=$(id);if(!e)return;e.scrollIntoView({behavior:"smooth",block:"start"});e.classList.add("dest");setTimeout(()=>e.classList.remove("dest"),1800)}
+const PASSOS=[["s-arr",1,"Escolha"],["s-cores",2,"Personalize: cores"],["s-frase",2,"Personalize: nome ou frase"],["s-add",2,"Personalize: adicionais"],["s-dados",3,"Preencha"],["s-resumo",4,"Confira e envie"]];
+function passoAtual(){let cur=PASSOS[0];const lim=window.innerHeight*0.45;
+ PASSOS.forEach(p=>{const e=$(p[0]);if(e&&!e.hidden&&e.getBoundingClientRect().top<=lim)cur=p});
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&S.arr)cur=PASSOS[5];
+ $("pa").textContent="Passo "+cur[1]+" de 4 · "+cur[2];
+ document.querySelectorAll(".passos li").forEach(li=>{const n=Number(li.dataset.p);li.classList.toggle("on",n===cur[1]);const F=faltas(),ok=n===1?!F.arr:n===2?(!F.arr&&!F.cores&&!F.frase):n===3?(!F.arr&&!F.cores&&!F.frase&&!F.dados):false;li.classList.toggle("ok",ok);li.querySelector("b").textContent=ok?"✓":n})}
+window.addEventListener("scroll",passoAtual,{passive:true});window.addEventListener("resize",passoAtual);
+document.querySelectorAll(".passos li").forEach(li=>li.onclick=()=>{const al=li.dataset.alvo;if(!S.arr&&al!=="s-arr"){$("erro0").textContent="Escolha o arranjo primeiro.";ir("s-arr");return}ir(al)});
+$("revisar").onclick=()=>{const p=travas();if(p){if(p[0]==="s-arr")$("erro0").textContent="Escolha o arranjo primeiro.";ir(p[0]);return}ir("s-resumo")};
+let _rc=0;$("recomecar").onclick=()=>{const b=$("recomecar");
+ if(!_rc){b.textContent="Tem certeza? Toque de novo para apagar tudo";b.classList.add("perigo");_rc=setTimeout(()=>{_rc=0;b.textContent="Recomeçar do zero";b.classList.remove("perigo")},4000);return}
+ clearTimeout(_rc);_rc=0;b.textContent="Recomeçar do zero";b.classList.remove("perigo");
+ S.arr=null;S.metal=null;S.fmt="redondo";S.latex=[];S.extra=0;S.corCombinar=false;S.fraseCombinar=false;ADD.forEach(a=>S.add[a.id]=0);
+ ["nome","frase","data","end","obs"].forEach(i=>$(i).value="");$("extras").innerHTML="";
+ document.querySelector("input[name=ent][value=Retirar]").checked=true;$("bl-end").hidden=true;$("erro").textContent="";$("erro0").textContent="";
+ render();window.scrollTo({top:0,behavior:"smooth"})};
+document.addEventListener("input",()=>{if(S.arr){resumo();atualizarCar()}travas();passoAtual()});
+document.addEventListener("change",()=>{if(S.arr)resumo();travas();passoAtual()});
+$("comb-cores").onclick=()=>{S.corCombinar=!S.corCombinar;render()};
+$("comb-frase").onclick=()=>{S.fraseCombinar=!S.fraseCombinar;render()};
 document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{S.extra=Math.max(0,Math.min(5,S.extra+Number(b.dataset.extra)));render()});
 document.querySelectorAll("input[name=ent]").forEach(r=>r.onchange=()=>{$("bl-end").hidden=r.value!=="Entrega"||!r.checked});
 $("enviar").onclick=()=>{
  const erro=m=>{$("erro").textContent=m;const e=$("erro");if(m){(m.startsWith("Escolha")?$("arranjos"):$("nome")).scrollIntoView({behavior:"smooth",block:"center"})}};
- if(!S.arr)return erro("Escolha o arranjo primeiro.");
+ if(!S.arr){$("erro0").textContent="Escolha o arranjo primeiro.";return erro("Escolha o arranjo primeiro.")}
  const nome=$("nome").value.trim();if(!nome)return erro("Falta o seu nome.");
  const ent=document.querySelector("input[name=ent]:checked").value;const end=$("end").value.trim();
  if(ent==="Entrega"&&!end)return erro("Falta o endereço de entrega.");
@@ -244,6 +339,9 @@ $("enviar").onclick=()=>{
  [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push("*Frase extra "+(n+1)+":* "+i.value.trim())});
  if(S.extra)L.push("*Frases a mais:* "+S.extra+" (+ "+brl(S.extra*18)+")");
  const ads=addList().filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);if(ads.length)L.push("*Adicionais:* "+ads.join(", "));
+ const T=textos(),exc=T.filter(t=>t.txt.length>LIM);
+ L.push("","*Conferência de caracteres (limite "+LIM+"):* "+(T.length?T.map(t=>t.rot+": "+t.txt.length).join(" · "):"nenhum texto escrito ainda"));
+ if(exc.length)L.push("⚠️ *ATENÇÃO, JAQUE:* "+exc.map(t=>t.rot+" tem "+t.txt.length+" caracteres").join("; ")+" (passa de "+LIM+"). Analisar antes de confirmar o pedido.");
  L.push("","*Total:* "+brl(total()),"","*Nome:* "+nome,"*Data:* "+($("data").value?$("data").value.split("-").reverse().join("/"):"a combinar"),"*"+ent+"*"+(ent==="Entrega"?": "+end:""));
  const o=$("obs").value.trim();if(o)L.push("*Observação:* "+o);
  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(L.join("\n")),"_blank","noopener")};
