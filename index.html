@@ -99,21 +99,63 @@ section.atual{border-color:var(--rosa);box-shadow:0 0 0 3px #f6c9dd}
 #revisar.off{opacity:.55}
 footer .falta{display:block;font-size:.74rem;color:#8a5a00;font-weight:600;max-width:210px;line-height:1.25}
 .passos li.ok b{font-size:.95rem}
+.intro{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin:14px 0 0}
+.intro p{margin:0 0 8px;font-size:.92rem}
+.intro .rapido{font-weight:700;color:var(--vinho)}
+.intro .prazo{background:#fdeaf3;border-radius:10px;padding:8px 10px;font-size:.88rem}
+.intro a.duvida{display:inline-block;margin:6px 0 0;border:1.5px solid var(--zap);color:#128C4A;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;text-decoration:none}
+.intro details{border-top:1px solid #f3e6ee;margin-top:10px;padding-top:8px}
+.intro summary{cursor:pointer;font-weight:700;color:var(--vinho);font-size:.95rem}
+.glos{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:600px){.glos{grid-template-columns:1fr 1fr}}
+.glos div{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
+.glos img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--borda);flex:0 0 auto}
+.glos b{display:block;color:var(--vinho)}
+.selo{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#eef2fb;border:1px solid #8aa0d6;color:#2b3a66;font-size:.72rem;font-weight:700}
+.selo.pr{background:#e8f6ee;border-color:#2e9d5b;color:#185a35}
+.grpsub{grid-column:1/-1;margin:-2px 0 4px;font-size:.85rem;color:var(--mudo)}
+#bloco-metal.bloq{opacity:.45;pointer-events:none}
+.pass-rot{display:inline-block;background:var(--rosa);color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800;margin-right:6px}
+#pvfinal{border:2px solid var(--rosa);border-radius:14px;padding:12px;margin:12px 0;background:#fff8fb}
+#pvfinal h3{margin:0 0 6px;font-size:1rem;color:#5B1F4A}
+#pvfinal .duas{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#pvfinal figure{margin:0;text-align:center}
+#pvfinal figure svg,#pvfinal figure img{width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:10px;background:#fff;border:1px solid var(--borda)}
+#pvfinal figcaption{font-size:.78rem;color:var(--mudo);margin-top:4px}
+@media(max-width:520px){#pvfinal .duas{grid-template-columns:1fr}}
+.nav{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{font:inherit;font-weight:700;border-radius:999px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--rosa);background:#fff;color:var(--rosa)}
+.nav button.prox{background:var(--rosa);color:#fff;margin-left:auto}
+.nav button.off{opacity:.5}
+.pos{background:#e8f6ee;border:1.5px solid #2e9d5b;border-radius:12px;padding:12px 14px;margin:12px 0 0;color:#185a35;font-size:.92rem}
+.pos b{display:block;margin-bottom:4px}
+.pos button{margin-top:8px;border:1.5px solid #2e9d5b;background:#fff;color:#185a35;border-radius:999px;font:inherit;font-weight:700;font-size:.85rem;padding:6px 14px;cursor:pointer}
 .tam{margin-top:10px}.tam summary{cursor:pointer;font-weight:700;color:#5B1F4A}.tam svg{width:100%;max-width:420px;display:block;margin:8px auto}
 </style>
 </head>
 <body>
 <header><h1>Monte seu arranjo</h1><p>Amora Baloneria · Cuiabá/MT</p></header>
 <main>
+<div class="intro"><p class="rapido">Leva poucos minutos. Você monta, confere tudo e só então envia para a Jaque.</p>
+<p class="prazo"><b>Prazo:</b> o ideal é pedir com pelo menos 1 dia de antecedência. Dá para pedir para o mesmo dia também, mas sempre combinando com a Jaque, que confirma se consegue.</p>
+<a class="duvida" id="duvida" href="#" target="_blank" rel="noopener">Ficou com dúvida? Falar com a Jaque</a>
+<details><summary>O que é bolha, metalizado, látex e haste?</summary><div class="glos">
+<div><img src="fotos/flu-bolha18.jpg" alt="Balão bolha" loading="lazy"><span><b>Bolha</b>Balão transparente grande (18" ou 24"), onde vai escrito o nome ou a frase.</span></div>
+<div><img src="fotos/flu-metal.jpg" alt="Balão metalizado" loading="lazy"><span><b>Metalizado</b>Balão brilhante, de folha, que pode ser redondo, coração ou estrela.</span></div>
+<div><img src="fotos/rosa-claro.jpg" alt="Balão de látex" loading="lazy"><span><b>Látex</b>Balão comum de 11", liso ou com confete dentro. Vem em muitas cores.</span></div>
+<div><img src="fotos/haste.jpg" alt="Balão na haste" loading="lazy"><span><b>Haste</b>Vareta que segura o balão. Nos arranjos "na haste" ela já está inclusa.</span></div>
+</div></details>
+<details><summary>Ver um exemplo de pedido pronto</summary><p class="dica" style="margin-top:8px">É só um exemplo, para você ver como o resumo fica no final.</p>
+<ul class="resumo"><li><span>Arranjo</span><span>Celebre G (R$ 105,00)</span></li><li><span>Cores dos detalhes</span><span>Rosa Claro, Branco, Lilás</span></li><li><span>Nome ou frase</span><span>Ana 10 anos</span></li><li><span>Adicionais</span><span>1x Laço</span></li><li><span>Retirada ou entrega</span><span>Vou retirar</span></li><li><span>Seu nome</span><span>Maria</span></li><li class="tt"><span>Total</span><span>R$ 110,00</span></li></ul></details></div>
 <ol class="passos" aria-label="Como pedir em 4 passos"><li data-p="1" data-alvo="s-arr"><b>1</b>Escolha</li><li data-p="2" data-alvo="s-cores"><b>2</b>Personalize</li><li data-p="3" data-alvo="s-dados"><b>3</b>Preencha</li><li data-p="4" data-alvo="s-resumo"><b>4</b>Envie no WhatsApp</li></ol>
 <section id="s-arr"><h2>Passo 1 · Escolha o arranjo</h2><p class="dica">Toque no arranjo que você mais gostou. Quando escolher, as próximas etapas aparecem logo abaixo.</p>
 <div class="arranjos" id="arranjos"></div><p class="erro" id="erro0" role="alert"></p>
 <p class="aviso">Foto de exemplo. O seu terá o nome que você escolher. Haste inclusa nos arranjos "na haste".</p>
 <details class="tam"><summary>Ver os tamanhos de bolha</summary><div id="tam-svg"></div><p class="aviso">Ilustração em escala. A Amora usa a bolha de 18" (45 cm) e a de 24" (60 cm) nos arranjos.</p></details></section>
 
-<section id="s-cores"><h2>Passo 2 · Personalize: as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><b>Formato do metalizado:</b></p><div class="chips" id="chips-formato"></div></div>
+<section id="s-cores"><h2>Passo 2 · Personalize: as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><span class="pass-rot">Primeiro</span><b>Escolha o formato do balão metalizado:</b> redondo, coração ou estrela.</p><div class="chips" id="chips-formato"></div></div>
 <div id="bloco-metal" hidden>
-<p class="dica" id="dica-metal"><b>Balão metalizado redondo:</b> escolha 1 cor.</p><div class="chips" id="chips-metal"></div></div>
+<p class="dica" id="dica-metal"></p><div class="chips" id="chips-metal"></div></div>
 <div id="bloco-latex"><p class="dica" id="dica-latex" style="margin-top:14px"></p><div class="chips" id="chips-latex"></div>
 <p class="contador" id="contador"></p></div>
 <button type="button" class="sec-b" id="comb-cores" style="margin-top:12px">Prefiro combinar as cores com a Jaque</button>
@@ -130,32 +172,39 @@ footer .falta{display:block;font-size:.74rem;color:#8a5a00;font-weight:600;max-w
 
 <section id="s-dados"><h2>Passo 3 · Preencha seus dados</h2><p class="dica">É para a Jaque saber quem é você e quando precisa. Só o nome é obrigatório (e o endereço, se for entrega).</p>
 <label for="nome">Seu nome</label><input type="text" id="nome" maxlength="60" autocomplete="name">
-<label for="data">Data do evento</label><input type="date" id="data">
+<label for="data">Data do evento</label><input type="date" id="data"><p class="alerta-car" id="al-prazo" role="alert" hidden></p>
 <label>Retirada ou entrega?</label><div class="opcoes"><label><input type="radio" name="ent" value="Retirar" checked> Vou retirar</label><label><input type="radio" name="ent" value="Entrega"> Entrega</label></div>
 <div id="bl-end" hidden><label for="end">Endereço de entrega</label><input type="text" id="end" maxlength="140"><p class="dica">A taxa de entrega a Jaque confirma no WhatsApp.</p></div>
 <label for="obs">Observação (opcional)</label><textarea id="obs" maxlength="300"></textarea>
 <p class="erro" id="erro" role="alert"></p></section>
-<section id="s-resumo"><h2>Passo 4 · Confira e envie no WhatsApp</h2><p class="dica">Veja se está tudo certo. Para mudar qualquer coisa, toque em "Alterar" na linha. Nada é enviado antes de você tocar em "Enviar no WhatsApp".</p>
-<ul class="resumo" id="resumo"></ul><p class="alerta-car" id="al-car2" role="alert" hidden></p>
+<section id="s-resumo"><h2>Passo 4 · Confira e envie no WhatsApp</h2><p class="dica">Veja como vai ficar e confira se está tudo certo. Para mudar qualquer coisa, toque em "Alterar" na linha. Nada é enviado antes de você tocar em "Enviar no WhatsApp".</p>
+<div id="pvfinal" hidden></div><ul class="resumo" id="resumo"></ul><p class="alerta-car" id="al-car2" role="alert" hidden></p><p class="alerta-car" id="al-prazo2" role="alert" hidden></p>
 <p class="aviso-conf"><b>Importante:</b> o pedido só é confirmado quando a Jaque responder no WhatsApp. Ela confere preço, cores e entrega com você.</p>
 <div class="acoes"><button type="button" id="enviar">Enviar no WhatsApp</button>
 <p class="dica" style="margin:0;text-align:center">O WhatsApp abre com a mensagem pronta. Você ainda pode ler e mudar o texto antes de mandar.</p>
+<div class="pos" id="pos" role="status" hidden><b>Quase lá!</b>O WhatsApp abriu com o pedido pronto. Falta só tocar em enviar lá. A Jaque só recebe quando você enviar, e o pedido só é confirmado quando ela responder.<br><button type="button" id="reabrir">O WhatsApp não abriu? Abrir de novo</button></div>
 <button type="button" class="sec-b" id="recomecar">Recomeçar do zero</button></div></section>
 <p class="nota">Preços e cores sujeitos a confirmação da Amora Baloneria no WhatsApp.</p>
 </main>
 <footer><div class="tot"><small class="pa" id="pa">Passo 1 de 4 · Escolha</small><small class="falta" id="falta"></small><small>Total</small><b id="total">R$ 0,00</b></div><button type="button" id="revisar">Revisar e enviar</button></footer>
 
 <script>
-const D={"latex": [{"id": "cristal", "nome": "Cristal", "hex": "#e9f3f7", "rec": "fotos/rec/l-cristal.jpg", "aprox": true}, {"id": "branco", "nome": "Branco", "hex": "#F3EFE7", "foto": "fotos/branco.jpg", "exemplo": false, "rec": "fotos/rec/l-branco.jpg"}, {"id": "marfim", "nome": "Marfim", "hex": "#EFE2C0", "foto": "fotos/marfim.jpg", "exemplo": false, "rec": "fotos/rec/l-marfim.jpg"}, {"id": "pele", "nome": "Pele", "hex": "#f3c9a8", "rec": "fotos/rec/l-pele.jpg", "aprox": true}, {"id": "tangerina", "nome": "Tangerina", "hex": "#ff9a3c", "rec": "fotos/rec/l-tangerina.jpg", "aprox": true}, {"id": "laranja", "nome": "Laranja", "hex": "#f26b1d", "foto": "fotos/laranja.jpg", "exemplo": false, "rec": "fotos/rec/l-laranja.jpg"}, {"id": "amarelo-ouro", "nome": "Amarelo Ouro", "hex": "#f2b705", "foto": "fotos/amarelo-ouro.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo-ouro.jpg"}, {"id": "amarelo", "nome": "Amarelo", "hex": "#ffe14d", "foto": "fotos/amarelo.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo.jpg"}, {"id": "vermelho", "nome": "Vermelho", "hex": "#C2282E", "foto": "fotos/vermelho.jpg", "exemplo": false, "rec": "fotos/rec/l-vermelho.jpg"}, {"id": "vermelho-rubi", "nome": "Vermelho Rubi", "hex": "#a8102e", "rec": "fotos/rec/l-vermelho-rubi.jpg", "aprox": true}, {"id": "vinho", "nome": "Vinho", "hex": "#601D20", "foto": "fotos/vinho.jpg", "exemplo": false, "rec": "fotos/rec/l-vinho.jpg"}, {"id": "salmao", "nome": "Salmão", "hex": "#EDA67F", "foto": "fotos/salmao.jpg", "exemplo": false, "rec": "fotos/rec/l-salmao.jpg"}, {"id": "rosa-maravilha", "nome": "Rosa Maravilha", "hex": "#f06aa5", "rec": "fotos/rec/l-rosa-maravilha.jpg", "aprox": true}, {"id": "rosa-pink", "nome": "Rosa Pink", "hex": "#E0568A", "foto": "fotos/rosa-pink.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-pink.jpg"}, {"id": "rosa", "nome": "Rosa", "hex": "#f7a1c4", "foto": "fotos/rosa.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa.jpg"}, {"id": "rosa-claro", "nome": "Rosa Claro", "hex": "#F2B8CC", "foto": "fotos/rosa-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-claro.jpg"}, {"id": "fucsia", "nome": "Fúcsia", "hex": "#d1197c", "foto": "fotos/fucsia.jpg", "exemplo": false, "rec": "fotos/rec/l-fucsia.jpg"}, {"id": "verde-claro", "nome": "Verde Claro", "hex": "#a6e3a1", "rec": "fotos/rec/l-verde-claro.jpg", "aprox": true}, {"id": "verde-lima", "nome": "Verde Lima", "hex": "#9bd22a", "foto": "fotos/verde-lima.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-lima.jpg"}, {"id": "verde-folha", "nome": "Verde Folha", "hex": "#3fa34d", "rec": "fotos/rec/l-verde-folha.jpg", "aprox": true}, {"id": "verde", "nome": "Verde", "hex": "#1f8a3b", "rec": "fotos/rec/l-verde.jpg", "aprox": true}, {"id": "verde-musgo", "nome": "Verde Musgo", "hex": "#5b6b2e", "foto": "fotos/verde-musgo.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-musgo.jpg"}, {"id": "azul-celeste", "nome": "Azul Celeste", "hex": "#a9d8f5", "rec": "fotos/rec/l-azul-celeste.jpg", "aprox": true}, {"id": "azul-claro", "nome": "Azul Claro", "hex": "#5DB0DA", "foto": "fotos/azul-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-claro.jpg"}, {"id": "azul-turquesa", "nome": "Azul Turquesa", "hex": "#4DB4AA", "foto": "fotos/azul-turquesa.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-turquesa.jpg"}, {"id": "azul", "nome": "Azul", "hex": "#052086", "foto": "fotos/azul.jpg", "exemplo": false, "rec": "fotos/rec/l-azul.jpg"}, {"id": "azul-marinho", "nome": "Azul Marinho", "hex": "#0A1D3B", "foto": "fotos/azul-marinho.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-marinho.jpg"}, {"id": "lilas", "nome": "Lilás", "hex": "#B9A3DB", "foto": "fotos/lilas.jpg", "exemplo": false, "rec": "fotos/rec/l-lilas.jpg"}, {"id": "roxo", "nome": "Roxo", "hex": "#6b2fa3", "rec": "fotos/rec/l-roxo.jpg", "aprox": true}, {"id": "preto", "nome": "Preto", "hex": "#1F1F1F", "foto": "fotos/preto.jpg", "exemplo": false, "rec": "fotos/rec/l-preto.jpg"}, {"id": "marrom", "nome": "Marrom", "hex": "#6b3f22", "rec": "fotos/rec/l-marrom.jpg", "aprox": true}, {"id": "caramelo", "nome": "Caramelo", "hex": "#c27a3a", "rec": "fotos/rec/l-caramelo.jpg", "aprox": true}], "metal": [{"id": "m-prata", "nome": "Prata", "hex": "#B9BEC6", "rec": "fotos/rec/m-m-prata.jpg", "aprox": true}, {"id": "m-dourado", "nome": "Dourado", "hex": "#C9A24A", "foto": "fotos/m-dourado.jpg", "exemplo": false, "rec": "fotos/rec/m-m-dourado.jpg"}, {"id": "m-azul-claro", "nome": "Azul claro", "hex": "#6FA8DC", "rec": "fotos/rec/m-m-azul-claro.jpg", "aprox": true}, {"id": "m-verde-agua", "nome": "Verde-água", "hex": "#3FB3A6", "rec": "fotos/rec/m-m-verde-agua.jpg", "aprox": true}, {"id": "m-magenta", "nome": "Magenta", "hex": "#c8207a", "foto": "fotos/m-magenta.jpg", "exemplo": false, "rec": "fotos/rec/m-m-magenta.jpg"}, {"id": "m-cobre", "nome": "Cobre", "hex": "#B87064", "foto": "fotos/m-cobre.jpg", "exemplo": false, "rec": "fotos/rec/m-m-cobre.jpg"}, {"id": "m-roxo", "nome": "Roxo", "hex": "#5E3F92", "foto": "fotos/m-roxo.jpg", "exemplo": false, "rec": "fotos/rec/m-m-roxo.jpg"}, {"id": "m-champanhe", "nome": "Champanhe", "hex": "#e6cfa6", "foto": "fotos/m-champanhe.jpg", "exemplo": false, "rec": "fotos/rec/m-m-champanhe.jpg"}, {"id": "m-azul", "nome": "Azul", "hex": "#1F5FAD", "foto": "fotos/m-azul.jpg", "exemplo": true, "rec": "fotos/rec/m-m-azul.jpg"}, {"id": "m-pink", "nome": "Pink", "hex": "#E0568A", "foto": "fotos/m-pink.jpg", "exemplo": true, "rec": "fotos/rec/m-m-pink.jpg"}, {"id": "m-verde", "nome": "Verde", "hex": "#1E7A5A", "rec": "fotos/rec/m-m-verde.jpg", "aprox": true}], "arranjos": [{"id": "celebre-m", "nome": "Celebre M", "preco": 89.9, "desc": "Bolha 18\" com base menor, sem mini balões. 40 cm", "foto": "fotos/celebre-m.jpg", "tipo": "mesa"}, {"id": "celebre-g", "nome": "Celebre G", "preco": 105, "desc": "Bolha 18\" com base especial", "foto": "fotos/celebre-g.jpg", "tipo": "mesa"}, {"id": "celebre-shine", "nome": "Celebre Shine", "preco": 130, "desc": "Bolha 24\" com base especial e mini balões", "foto": "fotos/celebre-shine.jpg", "tipo": "mesa"}, {"id": "alegra", "nome": "Arranjo Alegra", "preco": 170, "desc": "1 metalizado personalizado + 3 látex lisos + 1 látex com confete, base inclusa", "foto": "fotos/alegra.jpg", "tipo": "flu"}, {"id": "flu-bolha18", "nome": "Bolha 18\" flutuante", "preco": 95, "desc": "Balão bolha personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha18.jpg", "tipo": "flu"}, {"id": "flu-bolha24", "nome": "Bolha 24\" flutuante", "preco": 130, "desc": "Balão bolha grande personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha24.jpg", "tipo": "flu"}, {"id": "flu-metal", "nome": "Metalizado 18\" flutuante", "preco": 65, "desc": "Balão metalizado personalizado (até 6 palavras). Redondo, coração ou estrela", "foto": "fotos/flu-metal.jpg", "tipo": "flu", "metal": true}, {"id": "haste-bolha18", "nome": "Bolha 18\" na haste", "preco": 105, "desc": "Bolha 18\" (R$ 95,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}, {"id": "haste-bolha24", "nome": "Bolha 24\" na haste", "preco": 140, "desc": "Bolha 24\" (R$ 130,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}], "confete": ["fotos/confete-rosa.jpg", "fotos/confete-azul.jpg", "fotos/confete-prata.jpg", "fotos/confete-rosegold.jpg"]};
+const D={"latex": [{"id": "cristal", "nome": "Cristal", "hex": "#e9f3f7", "rec": "fotos/rec/l-cristal.jpg", "aprox": true}, {"id": "branco", "nome": "Branco", "hex": "#F3EFE7", "foto": "fotos/branco.jpg", "exemplo": false, "rec": "fotos/rec/l-branco.jpg"}, {"id": "marfim", "nome": "Marfim", "hex": "#EFE2C0", "foto": "fotos/marfim.jpg", "exemplo": false, "rec": "fotos/rec/l-marfim.jpg"}, {"id": "pele", "nome": "Pele", "hex": "#f3c9a8", "rec": "fotos/rec/l-pele.jpg", "aprox": true}, {"id": "tangerina", "nome": "Tangerina", "hex": "#ff9a3c", "rec": "fotos/rec/l-tangerina.jpg", "aprox": true}, {"id": "laranja", "nome": "Laranja", "hex": "#f26b1d", "foto": "fotos/laranja.jpg", "exemplo": false, "rec": "fotos/rec/l-laranja.jpg"}, {"id": "amarelo-ouro", "nome": "Amarelo Ouro", "hex": "#f2b705", "foto": "fotos/amarelo-ouro.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo-ouro.jpg"}, {"id": "amarelo", "nome": "Amarelo", "hex": "#ffe14d", "foto": "fotos/amarelo.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo.jpg"}, {"id": "vermelho", "nome": "Vermelho", "hex": "#C2282E", "foto": "fotos/vermelho.jpg", "exemplo": false, "rec": "fotos/rec/l-vermelho.jpg"}, {"id": "vermelho-rubi", "nome": "Vermelho Rubi", "hex": "#a8102e", "rec": "fotos/rec/l-vermelho-rubi.jpg", "aprox": true}, {"id": "vinho", "nome": "Vinho", "hex": "#601D20", "foto": "fotos/vinho.jpg", "exemplo": false, "rec": "fotos/rec/l-vinho.jpg"}, {"id": "salmao", "nome": "Salmão", "hex": "#EDA67F", "foto": "fotos/salmao.jpg", "exemplo": false, "rec": "fotos/rec/l-salmao.jpg"}, {"id": "rosa-maravilha", "nome": "Rosa Maravilha", "hex": "#f06aa5", "rec": "fotos/rec/l-rosa-maravilha.jpg", "aprox": true}, {"id": "rosa-pink", "nome": "Rosa Pink", "hex": "#E0568A", "foto": "fotos/rosa-pink.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-pink.jpg"}, {"id": "rosa", "nome": "Rosa", "hex": "#f7a1c4", "foto": "fotos/rosa.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa.jpg"}, {"id": "rosa-claro", "nome": "Rosa Claro", "hex": "#F2B8CC", "foto": "fotos/rosa-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-claro.jpg"}, {"id": "fucsia", "nome": "Fúcsia", "hex": "#d1197c", "foto": "fotos/fucsia.jpg", "exemplo": false, "rec": "fotos/rec/l-fucsia.jpg"}, {"id": "verde-claro", "nome": "Verde Claro", "hex": "#a6e3a1", "rec": "fotos/rec/l-verde-claro.jpg", "aprox": true}, {"id": "verde-lima", "nome": "Verde Lima", "hex": "#9bd22a", "foto": "fotos/verde-lima.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-lima.jpg"}, {"id": "verde-folha", "nome": "Verde Folha", "hex": "#3fa34d", "rec": "fotos/rec/l-verde-folha.jpg", "aprox": true}, {"id": "verde", "nome": "Verde", "hex": "#1f8a3b", "rec": "fotos/rec/l-verde.jpg", "aprox": true}, {"id": "verde-musgo", "nome": "Verde Musgo", "hex": "#5b6b2e", "foto": "fotos/verde-musgo.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-musgo.jpg"}, {"id": "azul-celeste", "nome": "Azul Celeste", "hex": "#a9d8f5", "rec": "fotos/rec/l-azul-celeste.jpg", "aprox": true}, {"id": "azul-claro", "nome": "Azul Claro", "hex": "#5DB0DA", "foto": "fotos/azul-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-claro.jpg"}, {"id": "azul-turquesa", "nome": "Azul Turquesa", "hex": "#4DB4AA", "foto": "fotos/azul-turquesa.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-turquesa.jpg"}, {"id": "azul", "nome": "Azul", "hex": "#052086", "foto": "fotos/azul.jpg", "exemplo": false, "rec": "fotos/rec/l-azul.jpg"}, {"id": "azul-marinho", "nome": "Azul Marinho", "hex": "#0A1D3B", "foto": "fotos/azul-marinho.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-marinho.jpg"}, {"id": "lilas", "nome": "Lilás", "hex": "#B9A3DB", "foto": "fotos/lilas.jpg", "exemplo": false, "rec": "fotos/rec/l-lilas.jpg"}, {"id": "roxo", "nome": "Roxo", "hex": "#6b2fa3", "rec": "fotos/rec/l-roxo.jpg", "aprox": true}, {"id": "preto", "nome": "Preto", "hex": "#1F1F1F", "foto": "fotos/preto.jpg", "exemplo": false, "rec": "fotos/rec/l-preto.jpg"}, {"id": "marrom", "nome": "Marrom", "hex": "#6b3f22", "rec": "fotos/rec/l-marrom.jpg", "aprox": true}, {"id": "caramelo", "nome": "Caramelo", "hex": "#c27a3a", "rec": "fotos/rec/l-caramelo.jpg", "aprox": true}], "metal": [{"id": "m-prata", "nome": "Prata", "hex": "#B9BEC6", "rec": "fotos/rec/m-m-prata.jpg", "aprox": true}, {"id": "m-dourado", "nome": "Dourado", "hex": "#C9A24A", "foto": "fotos/m-dourado.jpg", "exemplo": false, "rec": "fotos/rec/m-m-dourado.jpg"}, {"id": "m-azul-claro", "nome": "Azul claro", "hex": "#6FA8DC", "rec": "fotos/rec/m-m-azul-claro.jpg", "aprox": true}, {"id": "m-verde-agua", "nome": "Verde-água", "hex": "#3FB3A6", "rec": "fotos/rec/m-m-verde-agua.jpg", "aprox": true}, {"id": "m-magenta", "nome": "Magenta", "hex": "#c8207a", "foto": "fotos/m-magenta.jpg", "exemplo": false, "rec": "fotos/rec/m-m-magenta.jpg"}, {"id": "m-cobre", "nome": "Cobre", "hex": "#B87064", "foto": "fotos/m-cobre.jpg", "exemplo": false, "rec": "fotos/rec/m-m-cobre.jpg"}, {"id": "m-roxo", "nome": "Roxo", "hex": "#5E3F92", "foto": "fotos/m-roxo.jpg", "exemplo": false, "rec": "fotos/rec/m-m-roxo.jpg"}, {"id": "m-champanhe", "nome": "Champanhe", "hex": "#e6cfa6", "foto": "fotos/m-champanhe.jpg", "exemplo": false, "rec": "fotos/rec/m-m-champanhe.jpg"}, {"id": "m-azul", "nome": "Azul", "hex": "#1F5FAD", "foto": "fotos/m-azul.jpg", "exemplo": true, "rec": "fotos/rec/m-m-azul.jpg"}, {"id": "m-pink", "nome": "Pink", "hex": "#E0568A", "foto": "fotos/m-pink.jpg", "exemplo": true, "rec": "fotos/rec/m-m-pink.jpg"}, {"id": "m-verde", "nome": "Verde", "hex": "#1E7A5A", "rec": "fotos/rec/m-m-verde.jpg", "aprox": true}], "arranjos": [{"id": "celebre-m", "nome": "Celebre M", "preco": 89.9, "desc": "Bolha 18\" com base menor, sem mini balões. 40 cm", "foto": "fotos/celebre-m.jpg", "tipo": "mesa"}, {"id": "celebre-g", "nome": "Celebre G", "preco": 105, "desc": "Bolha 18\" com base especial", "foto": "fotos/celebre-g.jpg", "tipo": "mesa"}, {"id": "celebre-shine", "nome": "Celebre Shine", "preco": 130, "desc": "Bolha 24\" com base especial e mini balões", "foto": "fotos/celebre-shine.jpg", "tipo": "mesa"}, {"id": "alegra", "nome": "Arranjo Alegra", "preco": 170, "desc": "1 metalizado personalizado + 3 látex lisos + 1 látex com confete, base inclusa", "foto": "fotos/alegra.jpg", "tipo": "flu"}, {"id": "flu-bolha18", "nome": "Bolha 18\" flutuante", "preco": 95, "desc": "Balão bolha personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha18.jpg", "tipo": "flu"}, {"id": "flu-bolha24", "nome": "Bolha 24\" flutuante", "preco": 130, "desc": "Balão bolha grande personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha24.jpg", "tipo": "flu"}, {"id": "flu-metal", "nome": "Metalizado 18\" flutuante", "preco": 65, "desc": "Balão metalizado personalizado (até 6 palavras). Você escolhe o formato: redondo, coração ou estrela. A foto é um exemplo em estrela.", "foto": "fotos/flu-metal.jpg", "tipo": "flu", "metal": true}, {"id": "haste-bolha18", "nome": "Bolha 18\" na haste", "preco": 105, "desc": "Bolha 18\" (R$ 95,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}, {"id": "haste-bolha24", "nome": "Bolha 24\" na haste", "preco": 140, "desc": "Bolha 24\" (R$ 130,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}], "confete": ["fotos/confete-rosa.jpg", "fotos/confete-azul.jpg", "fotos/confete-prata.jpg", "fotos/confete-rosegold.jpg"]};
+const PRONTOS=["celebre-m","celebre-g","celebre-shine","alegra"];
+const ehPronto=id=>PRONTOS.indexOf(id)>=0;
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function lab(tx,fs){if(!tx)return{t:"Seu nome",f:fs};const t=tx.length>22?tx.slice(0,21)+"…":tx;return{t:esc(t),f:Math.max(8,Math.min(fs,fs*13/Math.max(t.length,1)))}}
 const WHATS="5565999737488";
 const ADD=[{id:"latex",n:"Látex liso",p:25},{id:"confete",n:"Látex com confete",p:35},{id:"mini",n:"Mini bolha com brilho",p:5},{id:"laco",n:"Laço",p:5},{id:"haste",n:"Haste",p:10}];
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const $=id=>document.getElementById(id);
-const S={arr:null,metal:null,fmt:"redondo",latex:[],extra:0,add:{},corCombinar:false,fraseCombinar:false};
+const S={arr:null,metal:null,fmt:null,latex:[],extra:0,add:{},corCombinar:false,fraseCombinar:false};
 ADD.forEach(a=>S.add[a.id]=0);
 const porId=(l,i)=>l.find(c=>c.id===i);
 const cur=()=>S.arr?porId(D.arranjos,S.arr):null;
 const addList=()=>ADD.filter(a=>!(a.id==="haste"&&cur()&&cur().tipo==="haste"));
+const fmtAtual=()=>S.arr==="alegra"?"redondo":S.fmt;
+const fmtNome=()=>{const f=FMT.find(x=>x.id===fmtAtual());return f?f.nome:"a escolher"};
 const FMT=[{id:"redondo",nome:"Redondo"},{id:"coracao",nome:"Coração"},{id:"estrela",nome:"Estrela"}];
 const PATH={coracao:"M0 .95C-1.1 .1 -1 -.9 -.45 -.9C-.2 -.9 0 -.7 0 -.5C0 -.7 .2 -.9 .45 -.9C1 -.9 1.1 .1 0 .95Z",
  estrela:(()=>{let d="";for(let i=0;i<10;i++){const r=i%2?0.42:1,a=-Math.PI/2+i*Math.PI/5;d+=(i?"L":"M")+(r*Math.cos(a)).toFixed(3)+" "+(r*Math.sin(a)).toFixed(3)}return d+"Z"})(),
@@ -172,21 +221,22 @@ function chip(c,sel,onclick,off){const b=document.createElement("button");b.type
 var _id=0;
 function bal(cx,cy,r,c,rot){const id="k"+(++_id);const fo=c&&c.rec?'<image href="'+c.rec+'" x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+2*r+'" height="'+2*r+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(c?c.hex:"#ddd")+'"/>';
  return '<clipPath id="'+id+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/></clipPath>'+fo+'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#sombra)" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>'}
-function desenho(){
+function desenho(tx){
  const a=S.arr;const L=S.latex.map(i=>porId(D.latex,i));
  const pad=[porId(D.latex,"rosa-claro"),porId(D.latex,"branco"),porId(D.latex,"azul-claro")];
  const c=L.length?L:pad;
  let s='<svg viewBox="0 0 260 270" role="img" aria-label="Prévia do arranjo escolhido"><defs><radialGradient id="sombra" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs><ellipse cx="130" cy="258" rx="74" ry="8" fill="rgba(0,0,0,.12)"/>';
  const A=cur();
  if(A&&A.metal){const M=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");
-  s+='<path d="M130 190 C122 210 138 224 130 246" stroke="#bbb" stroke-width="2" fill="none"/>'+foil(130,112,S.fmt==="redondo"?78:88,M,S.fmt);
-  s+='<text x="130" y="'+(S.fmt==="estrela"?122:116)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="16" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".8" paint-order="stroke">Seu nome</text>';
+  if(!S.fmt){s+='<circle cx="130" cy="112" r="78" fill="none" stroke="#b9a3b0" stroke-width="3" stroke-dasharray="8 7"/><text x="130" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="15" fill="#8a6d7e">Escolha o formato</text><text x="130" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#8a6d7e">para ver a prévia</text>'}
+  else{const q=lab(tx,16);s+='<path d="M130 190 C122 210 138 224 130 246" stroke="#bbb" stroke-width="2" fill="none"/>'+foil(130,112,S.fmt==="redondo"?78:88,M,S.fmt);
+  s+='<text x="130" y="'+(S.fmt==="estrela"?122:116)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+q.f+'" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".8" paint-order="stroke">'+q.t+'</text>'}
  }else if(A&&(A.id.indexOf("bolha")>0)){
   const g=A.id.indexOf("24")>0,r=g?80:62,cy=g?96:92,h=A.tipo==="haste";
   s+=(h?'<path d="M130 '+(cy+r)+' L130 250" stroke="#d9a7c7" stroke-width="5"/><path d="M130 '+(cy+r+6)+' q-16 -8 -18 6 q14 4 18 -6 q16 -8 18 6 q-14 4 -18 -6" fill="#c78bb6"/>':'<path d="M130 '+(cy+r)+' C122 '+(cy+r+22)+' 138 '+(cy+r+38)+' 130 250" stroke="#bbb" stroke-width="2" fill="none"/>');
   s+='<circle cx="130" cy="'+cy+'" r="'+r+'" fill="rgba(255,255,255,.35)" stroke="#aebbd0" stroke-width="2.5"/>';
   s+=bal(130-r*.38,cy+r*.38,r*.3,c[0])+bal(130+r*.38,cy+r*.38,r*.3,c[1%c.length])+bal(130,cy+r*.55,r*.3,c[2%c.length]);
-  s+='<text x="130" y="'+(cy-r*.2)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+(g?22:19)+'" fill="#5B1F4A" opacity=".8">Seu nome</text>';
+  const q=lab(tx,g?22:19);s+='<text x="130" y="'+(cy-r*.2)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+q.f+'" fill="#5B1F4A" opacity=".8">'+q.t+'</text>';
  }else if(a==="alegra"){
   const M=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");
   s+='<path d="M130 190 L130 238" stroke="#bbb" stroke-width="2"/>';
@@ -194,25 +244,26 @@ function desenho(){
   s+=bal(76,112,38,c[0])+bal(184,108,38,c[1%c.length])+bal(130,56,36,c[2%c.length]);
   s+=bal(196,172,26,{rec:D.confete[0],hex:"#eee"});
   s+=bal(124,146,48,M);
-  s+='<text x="124" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="14" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".8" paint-order="stroke">Seu nome</text>';
+  const q=lab(tx,14);s+='<text x="124" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+q.f+'" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".8" paint-order="stroke">'+q.t+'</text>';
  }else{
   const sh=a==="celebre-shine",pm=a==="celebre-m",r=sh?78:(pm?58:64),cy=sh?104:(pm?118:114);
   s+='<path d="M130 '+(cy+r)+' L130 206" stroke="#bbb" stroke-width="2"/>';
   s+='<circle cx="130" cy="'+cy+'" r="'+r+'" fill="rgba(255,255,255,.35)" stroke="#aebbd0" stroke-width="2.5"/><ellipse cx="'+(130-r*.42)+'" cy="'+(cy-r*.45)+'" rx="'+r*.1+'" ry="'+r*.24+'" fill="#fff" opacity=".85" transform="rotate(-30 '+(130-r*.42)+' '+(cy-r*.45)+')"/>';
-  s+='<text x="130" y="'+(cy+6)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#5B1F4A" opacity=".75">Seu nome</text>';
+  const q=lab(tx,20);s+='<text x="130" y="'+(cy+6)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+q.f+'" fill="#5B1F4A" opacity=".75">'+q.t+'</text>';
   const n=sh?7:(pm?4:5);
   for(let i=0;i<n;i++){const x=130+(i-(n-1)/2)*(sh?19:(pm?24:21)),y=(pm?200:222)+(i%2)*(sh?6:-4);s+=bal(x,y,sh?15:(pm?15:14),c[i%c.length])}
  }
- $("pv").innerHTML=s+'</svg>'}
+ return s+'</svg>'}
 function render(){
  $("arranjos").innerHTML="";
- const GR={mesa:"Arranjos de mesa",flu:"Flutuantes",haste:"Na haste"};let ult="";
- D.arranjos.forEach(a=>{if(a.tipo!==ult){ult=a.tipo;const h=document.createElement("h3");h.className="grp";h.textContent=GR[a.tipo];$("arranjos").appendChild(h)}const b=document.createElement("button");b.type="button";b.className="cartao";b.setAttribute("aria-pressed",S.arr===a.id);
-  b.innerHTML='<img src="'+a.foto+'" alt="'+a.nome+'" loading="lazy"><div class="info"><b>'+a.nome+'</b><span class="preco">'+brl(a.preco)+'</span><br><small>'+a.desc+'</small></div>';
-  b.onclick=()=>{$("erro0").textContent="";S.arr=a.id;if(!(a.id==="alegra"||a.metal))S.metal=null;S.latex=[];S.fmt="redondo";S.corCombinar=false;if(a.tipo==="haste")S.add.haste=0;render()};$("arranjos").appendChild(b)});
+ const GRP={pr:["✨ Prontos da Jaque","Os arranjos do catálogo dela, com composição e preço fechados. Você escolhe só as cores e o nome."],mt:["🎈 Monte do seu jeito","Sugestões para você personalizar. A Jaque confirma cada pedido com você no WhatsApp."]};let ult="";
+ [...D.arranjos].sort((x,y)=>(ehPronto(x.id)?0:1)-(ehPronto(y.id)?0:1)).forEach(a=>{const g=ehPronto(a.id)?"pr":"mt";if(g!==ult){ult=g;const h=document.createElement("h3");h.className="grp";h.textContent=GRP[g][0];$("arranjos").appendChild(h);const sp=document.createElement("p");sp.className="grpsub";sp.textContent=GRP[g][1];$("arranjos").appendChild(sp)}const b=document.createElement("button");b.type="button";b.className="cartao";b.setAttribute("aria-pressed",S.arr===a.id);
+  b.innerHTML='<img src="'+a.foto+'" alt="'+a.nome+'" loading="lazy"><div class="info"><b>'+a.nome+'</b><span class="preco">'+brl(a.preco)+'</span><br><small>'+a.desc+'</small><br>'+(g==="pr"?'<span class="selo pr">Pronto da Jaque</span>':'<span class="selo">Sugestão · a Jaque confirma</span>')+'</div>';
+  b.onclick=()=>{$("erro0").textContent="";S.arr=a.id;if(!(a.id==="alegra"||a.metal))S.metal=null;S.latex=[];S.fmt=null;S.corCombinar=false;if(a.tipo==="haste")S.add.haste=0;render()};$("arranjos").appendChild(b)});
  const has=!!S.arr,A=cur(),alegra=S.arr==="alegra",fm=!!(A&&A.metal),usaMetal=alegra||fm;
  $("bloco-metal").hidden=has&&!usaMetal;$("bloco-latex").hidden=fm;$("bloco-formato").hidden=!fm;
- $("dica-metal").innerHTML=fm?"<b>Cor do metalizado:</b> escolha 1 cor. Toque de novo para tirar. A Jaque confirma se a cor existe nesse formato.":"<b>Balão metalizado redondo:</b> escolha 1 cor. Toque de novo para tirar.";
+ $("dica-metal").innerHTML=fm?'<span class="pass-rot">Depois</span><b>Escolha a cor do balão metalizado:</b> 1 cor. Toque de novo para tirar. A Jaque confirma se a cor existe no formato escolhido.':"<b>Balão metalizado (sempre redondo):</b> escolha 1 cor. Toque de novo para tirar.";
+ $("bloco-metal").classList.toggle("bloq",fm&&!S.fmt);$("bloco-metal").inert=!!(fm&&!S.fmt);
  $("chips-formato").innerHTML="";FMT.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",S.fmt===f.id);const m=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");const id="q"+f.id;
   b.innerHTML='<svg width="44" height="44" viewBox="-1.15 -1.15 2.3 2.3"><defs><clipPath id="'+id+'"><path d="'+PATH[f.id]+'"/></clipPath></defs><path d="'+PATH[f.id]+'" fill="'+m.hex+'"/>'+(m.rec?'<image href="'+m.rec+'" x="-1" y="-1" width="2" height="2" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>':"")+'<path d="'+PATH[f.id]+'" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".05"/></svg>'+f.nome;
   b.onclick=()=>{S.fmt=f.id;render()};$("chips-formato").appendChild(b)});
@@ -220,7 +271,7 @@ function render(){
  $("dica-latex").innerHTML=alegra?"<b>Balões de látex:</b> escolha até 3 cores. Toque de novo para tirar.":"<b>Cores dos detalhes:</b> escolha até 3 cores. Toque de novo para tirar.";
  $("chips-latex").innerHTML="";D.latex.forEach(c=>{const s=S.latex.includes(c.id);$("chips-latex").appendChild(chip(c,s,()=>{S.latex=s?S.latex.filter(x=>x!==c.id):S.latex.concat(c.id);render()},S.latex.length>=3))});
  $("contador").textContent=S.latex.length+" de 3 cores de látex"+(alegra?(S.metal?" · metalizado escolhido":" · falta o metalizado"):"");
- desenho();
+ $("pv").innerHTML=desenho();
  const t=$("tira");t.innerHTML="";
  const sel=(usaMetal&&S.metal?[porId(D.metal,S.metal)]:[]).concat(fm?[]:S.latex.map(i=>porId(D.latex,i)));
  sel.forEach(c=>{const f=document.createElement("figure");
@@ -235,13 +286,16 @@ function render(){
   const [m,p]=r.querySelectorAll("button");m.onclick=()=>{S.add[a.id]=Math.max(0,S.add[a.id]-1);render()};p.onclick=()=>{S.add[a.id]++;render()};ad.appendChild(r)});
  totalizar()}
 function total(){if(!S.arr)return 0;let t=porId(D.arranjos,S.arr).preco+S.extra*18;addList().forEach(a=>t+=S.add[a.id]*a.p);return t}
-function resumo(){const u=$("resumo");u.innerHTML="";if(!S.arr)return;
+function previaFinal(){const b=$("pvfinal");if(!S.arr){b.hidden=true;return}const A=cur();
+ const t=$("frase").value.trim();
+ b.hidden=false;
+ b.innerHTML='<h3>Como vai ficar (ilustração)</h3><div class="duas"><figure>'+desenho(t)+'<figcaption>Montagem com as suas escolhas'+(t?"":' (o nome entra aqui quando você escrever)')+'.</figcaption></figure><figure><img src="'+A.foto+'" alt="Foto de exemplo: '+A.nome+'"><figcaption>Foto de exemplo do arranjo. O seu pode variar um pouco; a Jaque confirma tudo com você.</figcaption></figure></div>'}
+function resumo(){const u=$("resumo");u.innerHTML="";previaFinal();if(!S.arr)return;
  const a=porId(D.arranjos,S.arr),A=cur();const L=[];
  const nm=l=>l.map(i=>porId(D.latex,i).nome).join(", ")||"a combinar";
  L.push(["Arranjo",a.nome+" ("+brl(a.preco)+")","s-arr"]);
- if(S.arr==="alegra")L.push(["Metalizado redondo",S.metal?porId(D.metal,S.metal).nome:"a combinar","s-cores"]);
- if(A.metal){L.push(["Formato",FMT.find(f=>f.id===S.fmt).nome,"s-cores"]);L.push(["Cor do metalizado",S.metal?porId(D.metal,S.metal).nome:"a combinar","s-cores"])}
- else L.push([S.arr==="alegra"?"Cores de látex":"Cores dos detalhes",nm(S.latex),"s-cores"]);
+ if(A.metal||S.arr==="alegra")L.push(["Balão metalizado",fmtNome()+" · "+(S.metal?porId(D.metal,S.metal).nome:"cor a combinar"),"s-cores"]);
+ if(!A.metal)L.push([S.arr==="alegra"?"Cores de látex":"Cores dos detalhes",nm(S.latex),"s-cores"]);
  L.push(["Nome ou frase",$("frase").value.trim()||"a combinar","s-frase"]);
  [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push(["Frase extra "+(n+1),i.value.trim(),"s-frase"])});
  if(S.extra)L.push(["Frases a mais",S.extra+" (+ "+brl(S.extra*18)+")","s-frase"]);
@@ -269,7 +323,8 @@ function faltas(){const F={};
  if(!S.arr)F.arr="escolher o arranjo";
  else{const A=cur(),nm=!!A.metal||S.arr==="alegra",nl=!A.metal,m=[];
   if(nm&&!S.metal)m.push("a cor do metalizado");if(nl&&S.latex.length<1)m.push("pelo menos 1 cor de látex");
-  if(m.length&&!S.corCombinar)F.cores="escolher "+m.join(" e ")+' (ou tocar em "combinar com a Jaque")'}
+  if(A.metal&&!S.fmt)F.cores="escolher o formato do metalizado (redondo, coração ou estrela). Depois escolha a cor";
+  else if(m.length&&!S.corCombinar)F.cores="escolher "+m.join(" e ")+' (ou tocar em "combinar com a Jaque")'}
  if(!$("frase").value.trim()&&!S.fraseCombinar)F.frase='escrever o nome ou a frase (ou tocar em "combinar com a Jaque")';
  const ent=document.querySelector("input[name=ent]:checked").value,m2=[];
  if(!$("nome").value.trim())m2.push("o seu nome");if(ent==="Entrega"&&!$("end").value.trim())m2.push("o endereço de entrega");
@@ -294,11 +349,14 @@ function travas(){const F=faltas();
  const prim=ORD.find(([id,k])=>F[k]);
  ["s-arr","s-cores","s-frase","s-dados"].forEach(id=>$(id).classList.toggle("atual",!!prim&&prim[0]===id));
  $("falta").textContent=prim?"Falta: "+F[prim[1]]:"Tudo pronto. Toque em Revisar e enviar.";
- $("revisar").classList.toggle("off",!!prim);
+ $("revisar").classList.toggle("off",!!prim);document.querySelectorAll(".nav .prox").forEach(b=>{const k=b.dataset.k;b.classList.toggle("off",!!(k&&F[k]))});
  $("comb-cores").textContent=S.corCombinar?"✓ Cores a combinar com a Jaque (toque para desfazer)":"Prefiro combinar as cores com a Jaque";
  $("comb-frase").textContent=S.fraseCombinar?"✓ Frase a combinar com a Jaque (toque para desfazer)":"Ainda não sei: combinar a frase com a Jaque";
  return prim}
-function totalizar(){$("total").textContent=brl(total());resumo();atualizarCar();travas();setTimeout(passoAtual,50)}
+function diasAte(){const v=$("data").value;if(!v)return null;const [y,m,d]=v.split("-").map(Number);const h=new Date();const t0=new Date(h.getFullYear(),h.getMonth(),h.getDate());return Math.round((new Date(y,m-1,d)-t0)/86400000)}
+function atualizarPrazo(){const n=diasAte();const msg=n===null?"":n<0?"Atenção: essa data já passou. Confira a data do evento.":n===0?"Pedido para hoje: é possível, mas a Jaque precisa confirmar se consegue. Ela combina tudo com você no WhatsApp.":"";
+ ["al-prazo","al-prazo2"].forEach(id=>{const e=$(id);e.textContent=msg;e.hidden=!msg})}
+function totalizar(){$("total").textContent=brl(total());resumo();atualizarCar();atualizarPrazo();travas();setTimeout(passoAtual,50)}
 function ir(id){const e=$(id);if(!e)return;e.scrollIntoView({behavior:"smooth",block:"start"});e.classList.add("dest");setTimeout(()=>e.classList.remove("dest"),1800)}
 const PASSOS=[["s-arr",1,"Escolha"],["s-cores",2,"Personalize: cores"],["s-frase",2,"Personalize: nome ou frase"],["s-add",2,"Personalize: adicionais"],["s-dados",3,"Preencha"],["s-resumo",4,"Confira e envie"]];
 function passoAtual(){let cur=PASSOS[0];const lim=window.innerHeight*0.45;
@@ -309,15 +367,21 @@ function passoAtual(){let cur=PASSOS[0];const lim=window.innerHeight*0.45;
 window.addEventListener("scroll",passoAtual,{passive:true});window.addEventListener("resize",passoAtual);
 document.querySelectorAll(".passos li").forEach(li=>li.onclick=()=>{const al=li.dataset.alvo;if(!S.arr&&al!=="s-arr"){$("erro0").textContent="Escolha o arranjo primeiro.";ir("s-arr");return}ir(al)});
 $("revisar").onclick=()=>{const p=travas();if(p){if(p[0]==="s-arr")$("erro0").textContent="Escolha o arranjo primeiro.";ir(p[0]);return}ir("s-resumo")};
+const NAV=[["s-arr",null,"s-cores","arr"],["s-cores","s-arr","s-frase","cores"],["s-frase","s-cores","s-add","frase"],["s-add","s-frase","s-dados",null],["s-dados","s-add","s-resumo","dados"],["s-resumo","s-dados",null,null]];
+NAV.forEach(([id,ant,prox,k])=>{const d=document.createElement("div");d.className="nav";d.id="nav-"+id;
+ if(ant){const b=document.createElement("button");b.type="button";b.textContent="← Voltar";b.onclick=()=>ir(ant);d.appendChild(b)}
+ if(prox){const b=document.createElement("button");b.type="button";b.className="prox";b.textContent="Continuar →";b.dataset.k=k||"";
+  b.onclick=()=>{const F=faltas();if(k&&F[k]){ir("t-"+id);return}ir(prox)};d.appendChild(b)}
+ $(id).appendChild(d)});
 let _rc=0;$("recomecar").onclick=()=>{const b=$("recomecar");
  if(!_rc){b.textContent="Tem certeza? Toque de novo para apagar tudo";b.classList.add("perigo");_rc=setTimeout(()=>{_rc=0;b.textContent="Recomeçar do zero";b.classList.remove("perigo")},4000);return}
  clearTimeout(_rc);_rc=0;b.textContent="Recomeçar do zero";b.classList.remove("perigo");
- S.arr=null;S.metal=null;S.fmt="redondo";S.latex=[];S.extra=0;S.corCombinar=false;S.fraseCombinar=false;ADD.forEach(a=>S.add[a.id]=0);
+ S.arr=null;S.metal=null;S.fmt=null;S.latex=[];S.extra=0;S.corCombinar=false;S.fraseCombinar=false;ADD.forEach(a=>S.add[a.id]=0);
  ["nome","frase","data","end","obs"].forEach(i=>$(i).value="");$("extras").innerHTML="";
  document.querySelector("input[name=ent][value=Retirar]").checked=true;$("bl-end").hidden=true;$("erro").textContent="";$("erro0").textContent="";
  render();window.scrollTo({top:0,behavior:"smooth"})};
-document.addEventListener("input",()=>{if(S.arr){resumo();atualizarCar()}travas();passoAtual()});
-document.addEventListener("change",()=>{if(S.arr)resumo();travas();passoAtual()});
+document.addEventListener("input",()=>{if(!$("pos").hidden)$("pos").hidden=true;if(S.arr){resumo();atualizarCar()}atualizarPrazo();travas();passoAtual()});
+document.addEventListener("change",()=>{if(S.arr)resumo();atualizarPrazo();travas();passoAtual()});
 $("comb-cores").onclick=()=>{S.corCombinar=!S.corCombinar;render()};
 $("comb-frase").onclick=()=>{S.fraseCombinar=!S.fraseCombinar;render()};
 document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{S.extra=Math.max(0,Math.min(5,S.extra+Number(b.dataset.extra)));render()});
@@ -332,20 +396,24 @@ $("enviar").onclick=()=>{
  const a=porId(D.arranjos,S.arr);const nomes=l=>l.map(i=>porId(D.latex,i).nome).join(", ")||"a combinar";
  const L=["*Pedido - Monte seu arranjo*","","*Arranjo:* "+a.nome+" ("+brl(a.preco)+")"];
  const AA=cur();
- if(S.arr==="alegra")L.push("*Metalizado redondo:* "+(S.metal?porId(D.metal,S.metal).nome:"a combinar"));
- if(AA.metal){L.push("*Formato:* "+FMT.find(f=>f.id===S.fmt).nome,"*Cor do metalizado:* "+(S.metal?porId(D.metal,S.metal).nome:"a combinar")+" (Jaque confirma a cor nesse formato)")}
- else L.push("*"+(S.arr==="alegra"?"Cores de látex":"Cores dos detalhes")+":* "+nomes(S.latex));
+ if(AA.metal||S.arr==="alegra")L.push("*Balão metalizado:* "+fmtNome()+" · "+(S.metal?porId(D.metal,S.metal).nome:"cor a combinar")+(AA.metal?" (Jaque confirma se a cor existe nesse formato)":""));
+ if(!AA.metal)L.push("*"+(S.arr==="alegra"?"Cores de látex":"Cores dos detalhes")+":* "+nomes(S.latex));
+ L.push("*Tipo:* "+(ehPronto(S.arr)?"pronto do catálogo da Jaque":"sugestão montada pela cliente"));
  L.push("*Nome/frase:* "+($("frase").value.trim()||"a combinar"));
  [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push("*Frase extra "+(n+1)+":* "+i.value.trim())});
  if(S.extra)L.push("*Frases a mais:* "+S.extra+" (+ "+brl(S.extra*18)+")");
  const ads=addList().filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);if(ads.length)L.push("*Adicionais:* "+ads.join(", "));
+ if(!ehPronto(S.arr))L.push("⚠️ *ATENÇÃO, JAQUE:* este arranjo é uma sugestão montada pela cliente. Confirmar composição e preço antes de fechar.");
  const T=textos(),exc=T.filter(t=>t.txt.length>LIM);
  L.push("","*Conferência de caracteres (limite "+LIM+"):* "+(T.length?T.map(t=>t.rot+": "+t.txt.length).join(" · "):"nenhum texto escrito ainda"));
  if(exc.length)L.push("⚠️ *ATENÇÃO, JAQUE:* "+exc.map(t=>t.rot+" tem "+t.txt.length+" caracteres").join("; ")+" (passa de "+LIM+"). Analisar antes de confirmar o pedido.");
+ const dd=diasAte();if(dd===0)L.push("⚠️ *ATENÇÃO, JAQUE: PEDIDO PARA O MESMO DIA.* A data do evento é hoje. Confirmar com a cliente se consegue atender.");else if(dd!==null&&dd<0)L.push("⚠️ *ATENÇÃO, JAQUE:* a data do evento informada já passou. Conferir a data com a cliente.");
  L.push("","*Total:* "+brl(total()),"","*Nome:* "+nome,"*Data:* "+($("data").value?$("data").value.split("-").reverse().join("/"):"a combinar"),"*"+ent+"*"+(ent==="Entrega"?": "+end:""));
  const o=$("obs").value.trim();if(o)L.push("*Observação:* "+o);
- window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(L.join("\n")),"_blank","noopener")};
+ window.open(U=("https://wa.me/"+WHATS+"?text="+encodeURIComponent(L.join("\n"))),"_blank","noopener");$("pos").hidden=false;$("pos").scrollIntoView({behavior:"smooth",block:"center"})};
+let U="";$("reabrir").onclick=()=>{if(U)window.open(U,"_blank","noopener")};
 $("confetes").innerHTML=D.confete.map(f=>'<img src="'+f+'" alt="Látex com confete" loading="lazy">').join("");
+$("duvida").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Oi, Jaque! Estou na página Monte seu arranjo e tenho uma dúvida.");
 tamanhos();
 render();
 </script>
