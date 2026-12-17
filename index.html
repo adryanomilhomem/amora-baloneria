@@ -59,6 +59,9 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px sol
 footer .tot small{display:block;color:var(--mudo);font-size:.75rem}footer .tot b{font-size:1.3rem;color:var(--vinho)}
 #enviar{background:var(--zap);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:700;padding:13px 22px;cursor:pointer}
 .nota{font-size:.8rem;color:var(--mudo);text-align:center;margin:18px 0}
+.grp{grid-column:1/-1;margin:10px 0 0;font-size:1rem;color:var(--vinho,#5B1F4A)}
+.chip i.sh{background:#eee;border-radius:50%;overflow:hidden;display:inline-block}
+.tam{margin-top:10px}.tam summary{cursor:pointer;font-weight:700;color:#5B1F4A}.tam svg{width:100%;max-width:420px;display:block;margin:8px auto}
 </style>
 </head>
 <body>
@@ -66,12 +69,14 @@ footer .tot small{display:block;color:var(--mudo);font-size:.75rem}footer .tot b
 <main>
 <section><h2>1. Escolha o arranjo</h2><p class="dica">Toque no que você mais gostou.</p>
 <div class="arranjos" id="arranjos"></div>
-<p class="aviso">Foto de exemplo. O seu terá o nome que você escolher.</p></section>
+<p class="aviso">Foto de exemplo. O seu terá o nome que você escolher. Haste inclusa nos arranjos "na haste".</p>
+<details class="tam"><summary>Ver os tamanhos de bolha</summary><div id="tam-svg"></div><p class="aviso">Ilustração em escala. A Amora usa a bolha de 18" (45 cm) e a de 24" (60 cm) nos arranjos.</p></details></section>
 
-<section id="s-cores" hidden><h2>2. Escolha as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-metal" hidden>
-<p class="dica"><b>Balão metalizado redondo:</b> escolha 1 cor.</p><div class="chips" id="chips-metal"></div></div>
-<p class="dica" id="dica-latex" style="margin-top:14px"></p><div class="chips" id="chips-latex"></div>
-<p class="contador" id="contador"></p>
+<section id="s-cores" hidden><h2>2. Escolha as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><b>Formato do metalizado:</b></p><div class="chips" id="chips-formato"></div></div>
+<div id="bloco-metal" hidden>
+<p class="dica" id="dica-metal"><b>Balão metalizado redondo:</b> escolha 1 cor.</p><div class="chips" id="chips-metal"></div></div>
+<div id="bloco-latex"><p class="dica" id="dica-latex" style="margin-top:14px"></p><div class="chips" id="chips-latex"></div>
+<p class="contador" id="contador"></p></div>
 <div class="tira" id="tira"></div>
 <p class="aviso">Bolinha com anel cinza: cor aproximada (ainda sem foto do balão real). Pode escolher do mesmo jeito; a Amora confirma o tom com você no WhatsApp. As cores podem variar um pouquinho da tela.</p></section>
 
@@ -95,14 +100,26 @@ footer .tot small{display:block;color:var(--mudo);font-size:.75rem}footer .tot b
 <footer><div class="tot"><small>Total</small><b id="total">R$ 0,00</b></div><button type="button" id="enviar">Enviar no WhatsApp</button></footer>
 
 <script>
-const D={"latex": [{"id": "cristal", "nome": "Cristal", "hex": "#e9f3f7", "rec": "fotos/rec/l-cristal.jpg", "aprox": true}, {"id": "branco", "nome": "Branco", "hex": "#F3EFE7", "foto": "fotos/branco.jpg", "exemplo": false, "rec": "fotos/rec/l-branco.jpg"}, {"id": "marfim", "nome": "Marfim", "hex": "#EFE2C0", "foto": "fotos/marfim.jpg", "exemplo": false, "rec": "fotos/rec/l-marfim.jpg"}, {"id": "pele", "nome": "Pele", "hex": "#f3c9a8", "rec": "fotos/rec/l-pele.jpg", "aprox": true}, {"id": "tangerina", "nome": "Tangerina", "hex": "#ff9a3c", "rec": "fotos/rec/l-tangerina.jpg", "aprox": true}, {"id": "laranja", "nome": "Laranja", "hex": "#f26b1d", "foto": "fotos/laranja.jpg", "exemplo": false, "rec": "fotos/rec/l-laranja.jpg"}, {"id": "amarelo-ouro", "nome": "Amarelo Ouro", "hex": "#f2b705", "foto": "fotos/amarelo-ouro.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo-ouro.jpg"}, {"id": "amarelo", "nome": "Amarelo", "hex": "#ffe14d", "foto": "fotos/amarelo.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo.jpg"}, {"id": "vermelho", "nome": "Vermelho", "hex": "#C2282E", "foto": "fotos/vermelho.jpg", "exemplo": false, "rec": "fotos/rec/l-vermelho.jpg"}, {"id": "vermelho-rubi", "nome": "Vermelho Rubi", "hex": "#a8102e", "rec": "fotos/rec/l-vermelho-rubi.jpg", "aprox": true}, {"id": "vinho", "nome": "Vinho", "hex": "#601D20", "foto": "fotos/vinho.jpg", "exemplo": false, "rec": "fotos/rec/l-vinho.jpg"}, {"id": "salmao", "nome": "Salmão", "hex": "#EDA67F", "foto": "fotos/salmao.jpg", "exemplo": false, "rec": "fotos/rec/l-salmao.jpg"}, {"id": "rosa-maravilha", "nome": "Rosa Maravilha", "hex": "#f06aa5", "rec": "fotos/rec/l-rosa-maravilha.jpg", "aprox": true}, {"id": "rosa-pink", "nome": "Rosa Pink", "hex": "#E0568A", "foto": "fotos/rosa-pink.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-pink.jpg"}, {"id": "rosa", "nome": "Rosa", "hex": "#f7a1c4", "foto": "fotos/rosa.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa.jpg"}, {"id": "rosa-claro", "nome": "Rosa Claro", "hex": "#F2B8CC", "foto": "fotos/rosa-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-claro.jpg"}, {"id": "fucsia", "nome": "Fúcsia", "hex": "#d1197c", "foto": "fotos/fucsia.jpg", "exemplo": false, "rec": "fotos/rec/l-fucsia.jpg"}, {"id": "verde-claro", "nome": "Verde Claro", "hex": "#a6e3a1", "rec": "fotos/rec/l-verde-claro.jpg", "aprox": true}, {"id": "verde-lima", "nome": "Verde Lima", "hex": "#9bd22a", "foto": "fotos/verde-lima.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-lima.jpg"}, {"id": "verde-folha", "nome": "Verde Folha", "hex": "#3fa34d", "rec": "fotos/rec/l-verde-folha.jpg", "aprox": true}, {"id": "verde", "nome": "Verde", "hex": "#1f8a3b", "rec": "fotos/rec/l-verde.jpg", "aprox": true}, {"id": "verde-musgo", "nome": "Verde Musgo", "hex": "#5b6b2e", "foto": "fotos/verde-musgo.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-musgo.jpg"}, {"id": "azul-celeste", "nome": "Azul Celeste", "hex": "#a9d8f5", "rec": "fotos/rec/l-azul-celeste.jpg", "aprox": true}, {"id": "azul-claro", "nome": "Azul Claro", "hex": "#5DB0DA", "foto": "fotos/azul-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-claro.jpg"}, {"id": "azul-turquesa", "nome": "Azul Turquesa", "hex": "#4DB4AA", "foto": "fotos/azul-turquesa.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-turquesa.jpg"}, {"id": "azul", "nome": "Azul", "hex": "#052086", "foto": "fotos/azul.jpg", "exemplo": false, "rec": "fotos/rec/l-azul.jpg"}, {"id": "azul-marinho", "nome": "Azul Marinho", "hex": "#0A1D3B", "foto": "fotos/azul-marinho.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-marinho.jpg"}, {"id": "lilas", "nome": "Lilás", "hex": "#B9A3DB", "foto": "fotos/lilas.jpg", "exemplo": false, "rec": "fotos/rec/l-lilas.jpg"}, {"id": "roxo", "nome": "Roxo", "hex": "#6b2fa3", "rec": "fotos/rec/l-roxo.jpg", "aprox": true}, {"id": "preto", "nome": "Preto", "hex": "#1F1F1F", "foto": "fotos/preto.jpg", "exemplo": false, "rec": "fotos/rec/l-preto.jpg"}, {"id": "marrom", "nome": "Marrom", "hex": "#6b3f22", "rec": "fotos/rec/l-marrom.jpg", "aprox": true}, {"id": "caramelo", "nome": "Caramelo", "hex": "#c27a3a", "rec": "fotos/rec/l-caramelo.jpg", "aprox": true}], "metal": [{"id": "m-prata", "nome": "Prata", "hex": "#B9BEC6", "rec": "fotos/rec/m-m-prata.jpg", "aprox": true}, {"id": "m-dourado", "nome": "Dourado", "hex": "#C9A24A", "foto": "fotos/m-dourado.jpg", "exemplo": false, "rec": "fotos/rec/m-m-dourado.jpg"}, {"id": "m-azul-claro", "nome": "Azul claro", "hex": "#6FA8DC", "rec": "fotos/rec/m-m-azul-claro.jpg", "aprox": true}, {"id": "m-verde-agua", "nome": "Verde-água", "hex": "#3FB3A6", "rec": "fotos/rec/m-m-verde-agua.jpg", "aprox": true}, {"id": "m-magenta", "nome": "Magenta", "hex": "#c8207a", "foto": "fotos/m-magenta.jpg", "exemplo": false, "rec": "fotos/rec/m-m-magenta.jpg"}, {"id": "m-cobre", "nome": "Cobre", "hex": "#B87064", "foto": "fotos/m-cobre.jpg", "exemplo": false, "rec": "fotos/rec/m-m-cobre.jpg"}, {"id": "m-roxo", "nome": "Roxo", "hex": "#5E3F92", "foto": "fotos/m-roxo.jpg", "exemplo": false, "rec": "fotos/rec/m-m-roxo.jpg"}, {"id": "m-champanhe", "nome": "Champanhe", "hex": "#e6cfa6", "foto": "fotos/m-champanhe.jpg", "exemplo": false, "rec": "fotos/rec/m-m-champanhe.jpg"}, {"id": "m-azul", "nome": "Azul", "hex": "#1F5FAD", "foto": "fotos/m-azul.jpg", "exemplo": true, "rec": "fotos/rec/m-m-azul.jpg"}, {"id": "m-pink", "nome": "Pink", "hex": "#E0568A", "foto": "fotos/m-pink.jpg", "exemplo": true, "rec": "fotos/rec/m-m-pink.jpg"}, {"id": "m-verde", "nome": "Verde", "hex": "#1E7A5A", "rec": "fotos/rec/m-m-verde.jpg", "aprox": true}], "arranjos": [{"id": "celebre-g", "nome": "Celebre G", "preco": 105, "desc": "Bolha 18\" com base especial", "foto": "fotos/celebre-g.jpg"}, {"id": "celebre-shine", "nome": "Celebre Shine", "preco": 130, "desc": "Bolha 24\" com base especial e mini balões", "foto": "fotos/celebre-shine.jpg"}, {"id": "alegra", "nome": "Arranjo Alegra", "preco": 170, "desc": "1 metalizado personalizado + 3 látex lisos + 1 látex com confete, base inclusa", "foto": "fotos/alegra.jpg"}], "confete": ["fotos/confete-rosa.jpg", "fotos/confete-azul.jpg", "fotos/confete-prata.jpg", "fotos/confete-rosegold.jpg"]};
+const D={"latex": [{"id": "cristal", "nome": "Cristal", "hex": "#e9f3f7", "rec": "fotos/rec/l-cristal.jpg", "aprox": true}, {"id": "branco", "nome": "Branco", "hex": "#F3EFE7", "foto": "fotos/branco.jpg", "exemplo": false, "rec": "fotos/rec/l-branco.jpg"}, {"id": "marfim", "nome": "Marfim", "hex": "#EFE2C0", "foto": "fotos/marfim.jpg", "exemplo": false, "rec": "fotos/rec/l-marfim.jpg"}, {"id": "pele", "nome": "Pele", "hex": "#f3c9a8", "rec": "fotos/rec/l-pele.jpg", "aprox": true}, {"id": "tangerina", "nome": "Tangerina", "hex": "#ff9a3c", "rec": "fotos/rec/l-tangerina.jpg", "aprox": true}, {"id": "laranja", "nome": "Laranja", "hex": "#f26b1d", "foto": "fotos/laranja.jpg", "exemplo": false, "rec": "fotos/rec/l-laranja.jpg"}, {"id": "amarelo-ouro", "nome": "Amarelo Ouro", "hex": "#f2b705", "foto": "fotos/amarelo-ouro.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo-ouro.jpg"}, {"id": "amarelo", "nome": "Amarelo", "hex": "#ffe14d", "foto": "fotos/amarelo.jpg", "exemplo": false, "rec": "fotos/rec/l-amarelo.jpg"}, {"id": "vermelho", "nome": "Vermelho", "hex": "#C2282E", "foto": "fotos/vermelho.jpg", "exemplo": false, "rec": "fotos/rec/l-vermelho.jpg"}, {"id": "vermelho-rubi", "nome": "Vermelho Rubi", "hex": "#a8102e", "rec": "fotos/rec/l-vermelho-rubi.jpg", "aprox": true}, {"id": "vinho", "nome": "Vinho", "hex": "#601D20", "foto": "fotos/vinho.jpg", "exemplo": false, "rec": "fotos/rec/l-vinho.jpg"}, {"id": "salmao", "nome": "Salmão", "hex": "#EDA67F", "foto": "fotos/salmao.jpg", "exemplo": false, "rec": "fotos/rec/l-salmao.jpg"}, {"id": "rosa-maravilha", "nome": "Rosa Maravilha", "hex": "#f06aa5", "rec": "fotos/rec/l-rosa-maravilha.jpg", "aprox": true}, {"id": "rosa-pink", "nome": "Rosa Pink", "hex": "#E0568A", "foto": "fotos/rosa-pink.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-pink.jpg"}, {"id": "rosa", "nome": "Rosa", "hex": "#f7a1c4", "foto": "fotos/rosa.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa.jpg"}, {"id": "rosa-claro", "nome": "Rosa Claro", "hex": "#F2B8CC", "foto": "fotos/rosa-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-rosa-claro.jpg"}, {"id": "fucsia", "nome": "Fúcsia", "hex": "#d1197c", "foto": "fotos/fucsia.jpg", "exemplo": false, "rec": "fotos/rec/l-fucsia.jpg"}, {"id": "verde-claro", "nome": "Verde Claro", "hex": "#a6e3a1", "rec": "fotos/rec/l-verde-claro.jpg", "aprox": true}, {"id": "verde-lima", "nome": "Verde Lima", "hex": "#9bd22a", "foto": "fotos/verde-lima.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-lima.jpg"}, {"id": "verde-folha", "nome": "Verde Folha", "hex": "#3fa34d", "rec": "fotos/rec/l-verde-folha.jpg", "aprox": true}, {"id": "verde", "nome": "Verde", "hex": "#1f8a3b", "rec": "fotos/rec/l-verde.jpg", "aprox": true}, {"id": "verde-musgo", "nome": "Verde Musgo", "hex": "#5b6b2e", "foto": "fotos/verde-musgo.jpg", "exemplo": false, "rec": "fotos/rec/l-verde-musgo.jpg"}, {"id": "azul-celeste", "nome": "Azul Celeste", "hex": "#a9d8f5", "rec": "fotos/rec/l-azul-celeste.jpg", "aprox": true}, {"id": "azul-claro", "nome": "Azul Claro", "hex": "#5DB0DA", "foto": "fotos/azul-claro.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-claro.jpg"}, {"id": "azul-turquesa", "nome": "Azul Turquesa", "hex": "#4DB4AA", "foto": "fotos/azul-turquesa.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-turquesa.jpg"}, {"id": "azul", "nome": "Azul", "hex": "#052086", "foto": "fotos/azul.jpg", "exemplo": false, "rec": "fotos/rec/l-azul.jpg"}, {"id": "azul-marinho", "nome": "Azul Marinho", "hex": "#0A1D3B", "foto": "fotos/azul-marinho.jpg", "exemplo": false, "rec": "fotos/rec/l-azul-marinho.jpg"}, {"id": "lilas", "nome": "Lilás", "hex": "#B9A3DB", "foto": "fotos/lilas.jpg", "exemplo": false, "rec": "fotos/rec/l-lilas.jpg"}, {"id": "roxo", "nome": "Roxo", "hex": "#6b2fa3", "rec": "fotos/rec/l-roxo.jpg", "aprox": true}, {"id": "preto", "nome": "Preto", "hex": "#1F1F1F", "foto": "fotos/preto.jpg", "exemplo": false, "rec": "fotos/rec/l-preto.jpg"}, {"id": "marrom", "nome": "Marrom", "hex": "#6b3f22", "rec": "fotos/rec/l-marrom.jpg", "aprox": true}, {"id": "caramelo", "nome": "Caramelo", "hex": "#c27a3a", "rec": "fotos/rec/l-caramelo.jpg", "aprox": true}], "metal": [{"id": "m-prata", "nome": "Prata", "hex": "#B9BEC6", "rec": "fotos/rec/m-m-prata.jpg", "aprox": true}, {"id": "m-dourado", "nome": "Dourado", "hex": "#C9A24A", "foto": "fotos/m-dourado.jpg", "exemplo": false, "rec": "fotos/rec/m-m-dourado.jpg"}, {"id": "m-azul-claro", "nome": "Azul claro", "hex": "#6FA8DC", "rec": "fotos/rec/m-m-azul-claro.jpg", "aprox": true}, {"id": "m-verde-agua", "nome": "Verde-água", "hex": "#3FB3A6", "rec": "fotos/rec/m-m-verde-agua.jpg", "aprox": true}, {"id": "m-magenta", "nome": "Magenta", "hex": "#c8207a", "foto": "fotos/m-magenta.jpg", "exemplo": false, "rec": "fotos/rec/m-m-magenta.jpg"}, {"id": "m-cobre", "nome": "Cobre", "hex": "#B87064", "foto": "fotos/m-cobre.jpg", "exemplo": false, "rec": "fotos/rec/m-m-cobre.jpg"}, {"id": "m-roxo", "nome": "Roxo", "hex": "#5E3F92", "foto": "fotos/m-roxo.jpg", "exemplo": false, "rec": "fotos/rec/m-m-roxo.jpg"}, {"id": "m-champanhe", "nome": "Champanhe", "hex": "#e6cfa6", "foto": "fotos/m-champanhe.jpg", "exemplo": false, "rec": "fotos/rec/m-m-champanhe.jpg"}, {"id": "m-azul", "nome": "Azul", "hex": "#1F5FAD", "foto": "fotos/m-azul.jpg", "exemplo": true, "rec": "fotos/rec/m-m-azul.jpg"}, {"id": "m-pink", "nome": "Pink", "hex": "#E0568A", "foto": "fotos/m-pink.jpg", "exemplo": true, "rec": "fotos/rec/m-m-pink.jpg"}, {"id": "m-verde", "nome": "Verde", "hex": "#1E7A5A", "rec": "fotos/rec/m-m-verde.jpg", "aprox": true}], "arranjos": [{"id": "celebre-m", "nome": "Celebre M", "preco": 89.9, "desc": "Bolha 18\" com base menor, sem mini balões. 40 cm", "foto": "fotos/celebre-m.jpg", "tipo": "mesa"}, {"id": "celebre-g", "nome": "Celebre G", "preco": 105, "desc": "Bolha 18\" com base especial", "foto": "fotos/celebre-g.jpg", "tipo": "mesa"}, {"id": "celebre-shine", "nome": "Celebre Shine", "preco": 130, "desc": "Bolha 24\" com base especial e mini balões", "foto": "fotos/celebre-shine.jpg", "tipo": "mesa"}, {"id": "alegra", "nome": "Arranjo Alegra", "preco": 170, "desc": "1 metalizado personalizado + 3 látex lisos + 1 látex com confete, base inclusa", "foto": "fotos/alegra.jpg", "tipo": "flu"}, {"id": "flu-bolha18", "nome": "Bolha 18\" flutuante", "preco": 95, "desc": "Balão bolha personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha18.jpg", "tipo": "flu"}, {"id": "flu-bolha24", "nome": "Bolha 24\" flutuante", "preco": 130, "desc": "Balão bolha grande personalizado, flutuando com gás hélio", "foto": "fotos/flu-bolha24.jpg", "tipo": "flu"}, {"id": "flu-metal", "nome": "Metalizado 18\" flutuante", "preco": 65, "desc": "Balão metalizado personalizado (até 6 palavras). Redondo, coração ou estrela", "foto": "fotos/flu-metal.jpg", "tipo": "flu", "metal": true}, {"id": "haste-bolha18", "nome": "Bolha 18\" na haste", "preco": 105, "desc": "Bolha 18\" (R$ 95,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}, {"id": "haste-bolha24", "nome": "Bolha 24\" na haste", "preco": 140, "desc": "Bolha 24\" (R$ 130,00) + haste (R$ 10,00)", "foto": "fotos/haste.jpg", "tipo": "haste"}], "confete": ["fotos/confete-rosa.jpg", "fotos/confete-azul.jpg", "fotos/confete-prata.jpg", "fotos/confete-rosegold.jpg"]};
 const WHATS="5565999737488";
 const ADD=[{id:"latex",n:"Látex liso",p:25},{id:"confete",n:"Látex com confete",p:35},{id:"mini",n:"Mini bolha com brilho",p:5},{id:"laco",n:"Laço",p:5},{id:"haste",n:"Haste",p:10}];
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const $=id=>document.getElementById(id);
-const S={arr:null,metal:null,latex:[],extra:0,add:{}};
+const S={arr:null,metal:null,fmt:"redondo",latex:[],extra:0,add:{}};
 ADD.forEach(a=>S.add[a.id]=0);
 const porId=(l,i)=>l.find(c=>c.id===i);
+const cur=()=>S.arr?porId(D.arranjos,S.arr):null;
+const addList=()=>ADD.filter(a=>!(a.id==="haste"&&cur()&&cur().tipo==="haste"));
+const FMT=[{id:"redondo",nome:"Redondo"},{id:"coracao",nome:"Coração"},{id:"estrela",nome:"Estrela"}];
+const PATH={coracao:"M0 .95C-1.1 .1 -1 -.9 -.45 -.9C-.2 -.9 0 -.7 0 -.5C0 -.7 .2 -.9 .45 -.9C1 -.9 1.1 .1 0 .95Z",
+ estrela:(()=>{let d="";for(let i=0;i<10;i++){const r=i%2?0.42:1,a=-Math.PI/2+i*Math.PI/5;d+=(i?"L":"M")+(r*Math.cos(a)).toFixed(3)+" "+(r*Math.sin(a)).toFixed(3)}return d+"Z"})(),
+ redondo:"M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"};
+function foil(cx,cy,r,c,f){const id="k"+(++_id);const t='translate('+cx+' '+cy+') scale('+r+')';
+ const img=c&&c.rec?'<image href="'+c.rec+'" x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+2*r+'" height="'+2*r+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>':'<path d="'+PATH[f]+'" transform="'+t+'" fill="'+(c?c.hex:"#ddd")+'"/>';
+ return '<clipPath id="'+id+'"><path d="'+PATH[f]+'" transform="'+t+'"/></clipPath>'+img+'<path d="'+PATH[f]+'" transform="'+t+'" fill="url(#sombra)" stroke="rgba(0,0,0,.25)" stroke-width="'+(1.4/r)+'"/>'}
+function tamanhos(){const T=[[5,12],[9,22],[12,30],[18,45],[24,60]];let x=8,s='<svg viewBox="0 0 380 190" role="img" aria-label="Tamanhos das bolhas em escala">';
+ T.forEach(([p,cm])=>{const r=cm*0.95,cx=x+r,big=p>=18;s+='<circle cx="'+cx+'" cy="'+(140-r)+'" r="'+r+'" fill="'+(big?"rgba(176,92,150,.18)":"rgba(174,187,208,.25)")+'" stroke="'+(big?"#8a2f6b":"#aebbd0")+'" stroke-width="'+(big?2.4:1.6)+'"/><text x="'+cx+'" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#5B1F4A">'+p+'"</text><text x="'+cx+'" y="174" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#666">'+cm+' cm</text>';x+=2*r+10});
+ $("tam-svg").innerHTML=s+'</svg>'}
 function chip(c,sel,onclick,off){const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",sel);b.disabled=off&&!sel;
  const i=document.createElement("i");if(c.rec){i.className="fto"+(c.aprox?" apx":"");if(c.aprox)b.title=c.nome+" (cor aproximada)";i.style.backgroundImage="url("+c.rec+")"}else{i.style.background=c.hex;i.className="tbd";b.title=c.nome+" (tom aproximado, ainda sem foto)"}b.appendChild(i);b.appendChild(document.createTextNode(c.nome));b.onclick=onclick;return b}
 
@@ -114,8 +131,18 @@ function desenho(){
  const pad=[porId(D.latex,"rosa-claro"),porId(D.latex,"branco"),porId(D.latex,"azul-claro")];
  const c=L.length?L:pad;
  let s='<svg viewBox="0 0 260 270" role="img" aria-label="Prévia do arranjo escolhido"><defs><radialGradient id="sombra" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs><ellipse cx="130" cy="258" rx="74" ry="8" fill="rgba(0,0,0,.12)"/>';
- if(a==="alegra"){
-  const M=S.metal?porId(D.metal,S.metal):porId(D.metal,"dourado");
+ const A=cur();
+ if(A&&A.metal){const M=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");
+  s+='<path d="M130 190 C122 210 138 224 130 246" stroke="#bbb" stroke-width="2" fill="none"/>'+foil(130,112,S.fmt==="redondo"?78:88,M,S.fmt);
+  s+='<text x="130" y="'+(S.fmt==="estrela"?122:116)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="16" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".8" paint-order="stroke">Seu nome</text>';
+ }else if(A&&(A.id.indexOf("bolha")>0)){
+  const g=A.id.indexOf("24")>0,r=g?80:62,cy=g?96:92,h=A.tipo==="haste";
+  s+=(h?'<path d="M130 '+(cy+r)+' L130 250" stroke="#d9a7c7" stroke-width="5"/><path d="M130 '+(cy+r+6)+' q-16 -8 -18 6 q14 4 18 -6 q16 -8 18 6 q-14 4 -18 -6" fill="#c78bb6"/>':'<path d="M130 '+(cy+r)+' C122 '+(cy+r+22)+' 138 '+(cy+r+38)+' 130 250" stroke="#bbb" stroke-width="2" fill="none"/>');
+  s+='<circle cx="130" cy="'+cy+'" r="'+r+'" fill="rgba(255,255,255,.35)" stroke="#aebbd0" stroke-width="2.5"/>';
+  s+=bal(130-r*.38,cy+r*.38,r*.3,c[0])+bal(130+r*.38,cy+r*.38,r*.3,c[1%c.length])+bal(130,cy+r*.55,r*.3,c[2%c.length]);
+  s+='<text x="130" y="'+(cy-r*.2)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+(g?22:19)+'" fill="#5B1F4A" opacity=".8">Seu nome</text>';
+ }else if(a==="alegra"){
+  const M=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");
   s+='<path d="M130 190 L130 238" stroke="#bbb" stroke-width="2"/>';
   for(let i=0;i<11;i++)s+=bal(74+i*11.2,244-(i%2)*7,9,c[i%c.length]);
   s+=bal(76,112,38,c[0])+bal(184,108,38,c[1%c.length])+bal(130,56,36,c[2%c.length]);
@@ -123,30 +150,35 @@ function desenho(){
   s+=bal(124,146,48,M);
   s+='<text x="124" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="14" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".8" paint-order="stroke">Seu nome</text>';
  }else{
-  const sh=a==="shine",r=sh?78:64,cy=sh?104:114;
+  const sh=a==="celebre-shine",pm=a==="celebre-m",r=sh?78:(pm?58:64),cy=sh?104:(pm?118:114);
   s+='<path d="M130 '+(cy+r)+' L130 206" stroke="#bbb" stroke-width="2"/>';
   s+='<circle cx="130" cy="'+cy+'" r="'+r+'" fill="rgba(255,255,255,.35)" stroke="#aebbd0" stroke-width="2.5"/><ellipse cx="'+(130-r*.42)+'" cy="'+(cy-r*.45)+'" rx="'+r*.1+'" ry="'+r*.24+'" fill="#fff" opacity=".85" transform="rotate(-30 '+(130-r*.42)+' '+(cy-r*.45)+')"/>';
   s+='<text x="130" y="'+(cy+6)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#5B1F4A" opacity=".75">Seu nome</text>';
-  const n=sh?7:5;
-  for(let i=0;i<n;i++){const x=130+(i-(n-1)/2)*(sh?19:21),y=222+(i%2)*(sh?6:-4);s+=bal(x,y,sh?15:14,c[i%c.length])}
+  const n=sh?7:(pm?4:5);
+  for(let i=0;i<n;i++){const x=130+(i-(n-1)/2)*(sh?19:(pm?24:21)),y=(pm?200:222)+(i%2)*(sh?6:-4);s+=bal(x,y,sh?15:(pm?15:14),c[i%c.length])}
  }
  $("pv").innerHTML=s+'</svg>'}
 function render(){
  $("arranjos").innerHTML="";
- D.arranjos.forEach(a=>{const b=document.createElement("button");b.type="button";b.className="cartao";b.setAttribute("aria-pressed",S.arr===a.id);
+ const GR={mesa:"Arranjos de mesa",flu:"Flutuantes",haste:"Na haste"};let ult="";
+ D.arranjos.forEach(a=>{if(a.tipo!==ult){ult=a.tipo;const h=document.createElement("h3");h.className="grp";h.textContent=GR[a.tipo];$("arranjos").appendChild(h)}const b=document.createElement("button");b.type="button";b.className="cartao";b.setAttribute("aria-pressed",S.arr===a.id);
   b.innerHTML='<img src="'+a.foto+'" alt="'+a.nome+'" loading="lazy"><div class="info"><b>'+a.nome+'</b><span class="preco">'+brl(a.preco)+'</span><br><small>'+a.desc+'</small></div>';
-  b.onclick=()=>{S.arr=a.id;if(a.id!=="alegra")S.metal=null;S.latex=[];render()};$("arranjos").appendChild(b)});
- const has=!!S.arr,alegra=S.arr==="alegra";
+  b.onclick=()=>{S.arr=a.id;if(!(a.id==="alegra"||a.metal))S.metal=null;S.latex=[];S.fmt="redondo";if(a.tipo==="haste")S.add.haste=0;render()};$("arranjos").appendChild(b)});
+ const has=!!S.arr,A=cur(),alegra=S.arr==="alegra",fm=!!(A&&A.metal),usaMetal=alegra||fm;
  ["s-cores","s-frase","s-add","s-dados"].forEach(i=>$(i).hidden=!has);
  if(!has){totalizar();return}
- $("bloco-metal").hidden=!alegra;
+ $("bloco-metal").hidden=!usaMetal;$("bloco-latex").hidden=fm;$("bloco-formato").hidden=!fm;
+ $("dica-metal").innerHTML=fm?"<b>Cor do metalizado:</b> escolha 1 cor. A Jaque confirma se a cor existe nesse formato.":"<b>Balão metalizado redondo:</b> escolha 1 cor.";
+ $("chips-formato").innerHTML="";FMT.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",S.fmt===f.id);const m=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");const id="q"+f.id;
+  b.innerHTML='<svg width="44" height="44" viewBox="-1.15 -1.15 2.3 2.3"><defs><clipPath id="'+id+'"><path d="'+PATH[f.id]+'"/></clipPath></defs><path d="'+PATH[f.id]+'" fill="'+m.hex+'"/>'+(m.rec?'<image href="'+m.rec+'" x="-1" y="-1" width="2" height="2" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>':"")+'<path d="'+PATH[f.id]+'" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".05"/></svg>'+f.nome;
+  b.onclick=()=>{S.fmt=f.id;render()};$("chips-formato").appendChild(b)});
  $("chips-metal").innerHTML="";D.metal.forEach(c=>$("chips-metal").appendChild(chip(c,S.metal===c.id,()=>{S.metal=S.metal===c.id?null:c.id;render()},false)));
  $("dica-latex").innerHTML=alegra?"<b>Balões de látex:</b> escolha até 3 cores.":"<b>Cores dos detalhes:</b> escolha até 3 cores.";
  $("chips-latex").innerHTML="";D.latex.forEach(c=>{const s=S.latex.includes(c.id);$("chips-latex").appendChild(chip(c,s,()=>{S.latex=s?S.latex.filter(x=>x!==c.id):S.latex.concat(c.id);render()},S.latex.length>=3))});
  $("contador").textContent=S.latex.length+" de 3 cores de látex"+(alegra?(S.metal?" · metalizado escolhido":" · falta o metalizado"):"");
  desenho();
  const t=$("tira");t.innerHTML="";
- const sel=(alegra&&S.metal?[porId(D.metal,S.metal)]:[]).concat(S.latex.map(i=>porId(D.latex,i)));
+ const sel=(usaMetal&&S.metal?[porId(D.metal,S.metal)]:[]).concat(fm?[]:S.latex.map(i=>porId(D.latex,i)));
  sel.forEach(c=>{const f=document.createElement("figure");
   if(c.foto){f.innerHTML='<img src="'+c.foto+'" alt="'+c.nome+'" loading="lazy"><figcaption>'+c.nome+(c.exemplo?'<br><small class="aviso">Foto de exemplo. O seu terá o nome que você escolher.</small>':'')+'</figcaption>'}
   else if(c.rec){f.innerHTML='<img src="'+c.rec+'" alt="'+c.nome+'" loading="lazy"><figcaption>'+c.nome+'<br><small class="aviso">cor aproximada</small></figcaption>'}
@@ -155,10 +187,10 @@ function render(){
  const ex=$("extras");const old=[...ex.querySelectorAll("input")].map(i=>i.value);ex.innerHTML="";
  for(let i=0;i<S.extra;i++){const l=document.createElement("label");l.textContent="Frase ou nome extra "+(i+1);const inp=document.createElement("input");inp.type="text";inp.maxLength=60;inp.value=old[i]||"";inp.className="extra-in";ex.appendChild(l);ex.appendChild(inp)}
  const ad=$("adicionais");ad.innerHTML="";
- ADD.forEach(a=>{const r=document.createElement("div");r.className="linha";r.innerHTML='<div>'+a.n+'<br><small>'+brl(a.p)+' cada</small></div><div class="step"><button type="button" aria-label="Tirar '+a.n+'">−</button><span>'+S.add[a.id]+'</span><button type="button" aria-label="Colocar '+a.n+'">+</button></div>';
+ addList().forEach(a=>{const r=document.createElement("div");r.className="linha";r.innerHTML='<div>'+a.n+'<br><small>'+brl(a.p)+' cada</small></div><div class="step"><button type="button" aria-label="Tirar '+a.n+'">−</button><span>'+S.add[a.id]+'</span><button type="button" aria-label="Colocar '+a.n+'">+</button></div>';
   const [m,p]=r.querySelectorAll("button");m.onclick=()=>{S.add[a.id]=Math.max(0,S.add[a.id]-1);render()};p.onclick=()=>{S.add[a.id]++;render()};ad.appendChild(r)});
  totalizar()}
-function total(){if(!S.arr)return 0;let t=porId(D.arranjos,S.arr).preco+S.extra*18;ADD.forEach(a=>t+=S.add[a.id]*a.p);return t}
+function total(){if(!S.arr)return 0;let t=porId(D.arranjos,S.arr).preco+S.extra*18;addList().forEach(a=>t+=S.add[a.id]*a.p);return t}
 function totalizar(){$("total").textContent=brl(total())}
 document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{S.extra=Math.max(0,Math.min(5,S.extra+Number(b.dataset.extra)));render()});
 document.querySelectorAll("input[name=ent]").forEach(r=>r.onchange=()=>{$("bl-end").hidden=r.value!=="Entrega"||!r.checked});
@@ -171,16 +203,19 @@ $("enviar").onclick=()=>{
  erro("");
  const a=porId(D.arranjos,S.arr);const nomes=l=>l.map(i=>porId(D.latex,i).nome).join(", ")||"a combinar";
  const L=["*Pedido - Monte seu arranjo*","","*Arranjo:* "+a.nome+" ("+brl(a.preco)+")"];
+ const AA=cur();
  if(S.arr==="alegra")L.push("*Metalizado redondo:* "+(S.metal?porId(D.metal,S.metal).nome:"a combinar"));
- L.push("*"+(S.arr==="alegra"?"Cores de látex":"Cores dos detalhes")+":* "+nomes(S.latex));
+ if(AA.metal){L.push("*Formato:* "+FMT.find(f=>f.id===S.fmt).nome,"*Cor do metalizado:* "+(S.metal?porId(D.metal,S.metal).nome:"a combinar")+" (Jaque confirma a cor nesse formato)")}
+ else L.push("*"+(S.arr==="alegra"?"Cores de látex":"Cores dos detalhes")+":* "+nomes(S.latex));
  L.push("*Nome/frase:* "+($("frase").value.trim()||"a combinar"));
  [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push("*Frase extra "+(n+1)+":* "+i.value.trim())});
  if(S.extra)L.push("*Frases a mais:* "+S.extra+" (+ "+brl(S.extra*18)+")");
- const ads=ADD.filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);if(ads.length)L.push("*Adicionais:* "+ads.join(", "));
+ const ads=addList().filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);if(ads.length)L.push("*Adicionais:* "+ads.join(", "));
  L.push("","*Total:* "+brl(total()),"","*Nome:* "+nome,"*Data:* "+($("data").value?$("data").value.split("-").reverse().join("/"):"a combinar"),"*"+ent+"*"+(ent==="Entrega"?": "+end:""));
  const o=$("obs").value.trim();if(o)L.push("*Observação:* "+o);
  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(L.join("\n")),"_blank","noopener")};
 $("confetes").innerHTML=D.confete.map(f=>'<img src="'+f+'" alt="Látex com confete" loading="lazy">').join("");
+tamanhos();
 render();
 </script>
 </body>
