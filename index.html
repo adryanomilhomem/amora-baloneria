@@ -61,18 +61,29 @@ footer .tot small{display:block;color:var(--mudo);font-size:.75rem}footer .tot b
 .nota{font-size:.8rem;color:var(--mudo);text-align:center;margin:18px 0}
 .grp{grid-column:1/-1;margin:10px 0 0;font-size:1rem;color:var(--vinho,#5B1F4A)}
 .chip i.sh{background:#eee;border-radius:50%;overflow:hidden;display:inline-block}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.passos li{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:10px 4px;text-align:center;font-size:.74rem;font-weight:600;color:var(--vinho);line-height:1.25}
+.passos b{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;background:var(--rosa);color:#fff;font-size:.85rem}
+@media(min-width:600px){.passos li{font-size:.9rem}}
+.resumo{margin:0;padding:0;list-style:none}
+.resumo li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f3e6ee;font-size:.92rem}
+.resumo li span:first-child{color:var(--mudo);flex:0 0 auto}
+.resumo li span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.resumo li.tt span:last-child{color:var(--vinho);font-size:1.1rem}
+.aviso-conf{background:#fdeaf3;border:1px solid var(--rosa);border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:.9rem}
 .tam{margin-top:10px}.tam summary{cursor:pointer;font-weight:700;color:#5B1F4A}.tam svg{width:100%;max-width:420px;display:block;margin:8px auto}
 </style>
 </head>
 <body>
 <header><h1>Monte seu arranjo</h1><p>Amora Baloneria · Cuiabá/MT</p></header>
 <main>
-<section><h2>1. Escolha o arranjo</h2><p class="dica">Toque no que você mais gostou.</p>
+<ol class="passos" aria-label="Como pedir em 4 passos"><li><b>1</b>Escolha</li><li><b>2</b>Personalize</li><li><b>3</b>Preencha</li><li><b>4</b>Envie no WhatsApp</li></ol>
+<section><h2>Passo 1 · Escolha o arranjo</h2><p class="dica">Toque no arranjo que você mais gostou. Quando escolher, as próximas etapas aparecem logo abaixo.</p>
 <div class="arranjos" id="arranjos"></div>
 <p class="aviso">Foto de exemplo. O seu terá o nome que você escolher. Haste inclusa nos arranjos "na haste".</p>
 <details class="tam"><summary>Ver os tamanhos de bolha</summary><div id="tam-svg"></div><p class="aviso">Ilustração em escala. A Amora usa a bolha de 18" (45 cm) e a de 24" (60 cm) nos arranjos.</p></details></section>
 
-<section id="s-cores" hidden><h2>2. Escolha as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><b>Formato do metalizado:</b></p><div class="chips" id="chips-formato"></div></div>
+<section id="s-cores" hidden><h2>Passo 2 · Personalize: as cores</h2><div id="pvbox"><p class="pvl">Prévia das cores que você escolher:</p><div class="pv" id="pv"></div></div><div id="bloco-formato" hidden><p class="dica"><b>Formato do metalizado:</b></p><div class="chips" id="chips-formato"></div></div>
 <div id="bloco-metal" hidden>
 <p class="dica" id="dica-metal"><b>Balão metalizado redondo:</b> escolha 1 cor.</p><div class="chips" id="chips-metal"></div></div>
 <div id="bloco-latex"><p class="dica" id="dica-latex" style="margin-top:14px"></p><div class="chips" id="chips-latex"></div>
@@ -80,21 +91,24 @@ footer .tot small{display:block;color:var(--mudo);font-size:.75rem}footer .tot b
 <div class="tira" id="tira"></div>
 <p class="aviso">Bolinha com anel cinza: cor aproximada (ainda sem foto do balão real). Pode escolher do mesmo jeito; a Amora confirma o tom com você no WhatsApp. As cores podem variar um pouquinho da tela.</p></section>
 
-<section id="s-frase" hidden><h2>3. Nome ou frase do balão</h2>
+<section id="s-frase" hidden><h2>Passo 2 · Personalize: nome ou frase</h2><p class="dica">Escreva do jeito que quer ver no balão. Se ainda não sabe, deixe em branco e combine com a Jaque.</p>
 <label for="frase">Nome ou frase</label><input type="text" id="frase" maxlength="60" placeholder="Ex.: Feliz aniversário, Ana!">
 <div class="linha"><div>Frase ou nome a mais<br><small>+ R$ 18,00 cada</small></div><div class="step"><button type="button" data-extra="-1" aria-label="Tirar uma frase">−</button><span id="n-extra">0</span><button type="button" data-extra="1" aria-label="Colocar mais uma frase">+</button></div></div>
 <div id="extras"></div></section>
 
-<section id="s-add" hidden><h2>4. Adicionais</h2><p class="dica">A base já está incluída no preço.</p><div id="adicionais"></div>
+<section id="s-add" hidden><h2>Passo 2 · Personalize: adicionais</h2><p class="dica">Use o + e o − para pôr ou tirar. A base já está incluída no preço. Se não quer nada a mais, é só seguir.</p><div id="adicionais"></div>
 <p class="dica" style="margin-top:8px">Exemplos de látex com confete:</p><div class="confetes" id="confetes"></div></section>
 
-<section id="s-dados" hidden><h2>5. Seus dados</h2>
+<section id="s-dados" hidden><h2>Passo 3 · Preencha seus dados</h2><p class="dica">É para a Jaque saber quem é você e quando precisa. Só o nome é obrigatório (e o endereço, se for entrega).</p>
 <label for="nome">Seu nome</label><input type="text" id="nome" maxlength="60" autocomplete="name">
 <label for="data">Data do evento</label><input type="date" id="data">
 <label>Retirada ou entrega?</label><div class="opcoes"><label><input type="radio" name="ent" value="Retirar" checked> Vou retirar</label><label><input type="radio" name="ent" value="Entrega"> Entrega</label></div>
 <div id="bl-end" hidden><label for="end">Endereço de entrega</label><input type="text" id="end" maxlength="140"><p class="dica">A taxa de entrega a Jaque confirma no WhatsApp.</p></div>
 <label for="obs">Observação (opcional)</label><textarea id="obs" maxlength="300"></textarea>
 <p class="erro" id="erro" role="alert"></p></section>
+<section id="s-resumo" hidden><h2>Passo 4 · Confira e envie no WhatsApp</h2><p class="dica">Veja se está tudo certo. Depois toque em "Enviar no WhatsApp", lá embaixo.</p>
+<ul class="resumo" id="resumo"></ul>
+<p class="aviso-conf"><b>Importante:</b> o pedido só é confirmado quando a Jaque responder no WhatsApp. Ela confere preço, cores e entrega com você.</p></section>
 <p class="nota">Preços e cores sujeitos a confirmação da Amora Baloneria no WhatsApp.</p>
 </main>
 <footer><div class="tot"><small>Total</small><b id="total">R$ 0,00</b></div><button type="button" id="enviar">Enviar no WhatsApp</button></footer>
@@ -165,15 +179,15 @@ function render(){
   b.innerHTML='<img src="'+a.foto+'" alt="'+a.nome+'" loading="lazy"><div class="info"><b>'+a.nome+'</b><span class="preco">'+brl(a.preco)+'</span><br><small>'+a.desc+'</small></div>';
   b.onclick=()=>{S.arr=a.id;if(!(a.id==="alegra"||a.metal))S.metal=null;S.latex=[];S.fmt="redondo";if(a.tipo==="haste")S.add.haste=0;render()};$("arranjos").appendChild(b)});
  const has=!!S.arr,A=cur(),alegra=S.arr==="alegra",fm=!!(A&&A.metal),usaMetal=alegra||fm;
- ["s-cores","s-frase","s-add","s-dados"].forEach(i=>$(i).hidden=!has);
+ ["s-cores","s-frase","s-add","s-dados","s-resumo"].forEach(i=>$(i).hidden=!has);
  if(!has){totalizar();return}
  $("bloco-metal").hidden=!usaMetal;$("bloco-latex").hidden=fm;$("bloco-formato").hidden=!fm;
- $("dica-metal").innerHTML=fm?"<b>Cor do metalizado:</b> escolha 1 cor. A Jaque confirma se a cor existe nesse formato.":"<b>Balão metalizado redondo:</b> escolha 1 cor.";
+ $("dica-metal").innerHTML=fm?"<b>Cor do metalizado:</b> escolha 1 cor. Toque de novo para tirar. A Jaque confirma se a cor existe nesse formato.":"<b>Balão metalizado redondo:</b> escolha 1 cor. Toque de novo para tirar.";
  $("chips-formato").innerHTML="";FMT.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",S.fmt===f.id);const m=S.metal?porId(D.metal,S.metal):porId(D.metal,"m-dourado");const id="q"+f.id;
   b.innerHTML='<svg width="44" height="44" viewBox="-1.15 -1.15 2.3 2.3"><defs><clipPath id="'+id+'"><path d="'+PATH[f.id]+'"/></clipPath></defs><path d="'+PATH[f.id]+'" fill="'+m.hex+'"/>'+(m.rec?'<image href="'+m.rec+'" x="-1" y="-1" width="2" height="2" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/>':"")+'<path d="'+PATH[f.id]+'" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".05"/></svg>'+f.nome;
   b.onclick=()=>{S.fmt=f.id;render()};$("chips-formato").appendChild(b)});
  $("chips-metal").innerHTML="";D.metal.forEach(c=>$("chips-metal").appendChild(chip(c,S.metal===c.id,()=>{S.metal=S.metal===c.id?null:c.id;render()},false)));
- $("dica-latex").innerHTML=alegra?"<b>Balões de látex:</b> escolha até 3 cores.":"<b>Cores dos detalhes:</b> escolha até 3 cores.";
+ $("dica-latex").innerHTML=alegra?"<b>Balões de látex:</b> escolha até 3 cores. Toque de novo para tirar.":"<b>Cores dos detalhes:</b> escolha até 3 cores. Toque de novo para tirar.";
  $("chips-latex").innerHTML="";D.latex.forEach(c=>{const s=S.latex.includes(c.id);$("chips-latex").appendChild(chip(c,s,()=>{S.latex=s?S.latex.filter(x=>x!==c.id):S.latex.concat(c.id);render()},S.latex.length>=3))});
  $("contador").textContent=S.latex.length+" de 3 cores de látex"+(alegra?(S.metal?" · metalizado escolhido":" · falta o metalizado"):"");
  desenho();
@@ -191,7 +205,26 @@ function render(){
   const [m,p]=r.querySelectorAll("button");m.onclick=()=>{S.add[a.id]=Math.max(0,S.add[a.id]-1);render()};p.onclick=()=>{S.add[a.id]++;render()};ad.appendChild(r)});
  totalizar()}
 function total(){if(!S.arr)return 0;let t=porId(D.arranjos,S.arr).preco+S.extra*18;addList().forEach(a=>t+=S.add[a.id]*a.p);return t}
-function totalizar(){$("total").textContent=brl(total())}
+function resumo(){const u=$("resumo");u.innerHTML="";if(!S.arr)return;
+ const a=porId(D.arranjos,S.arr),A=cur();const L=[];
+ const nm=l=>l.map(i=>porId(D.latex,i).nome).join(", ")||"a combinar";
+ L.push(["Arranjo",a.nome+" ("+brl(a.preco)+")"]);
+ if(S.arr==="alegra")L.push(["Metalizado redondo",S.metal?porId(D.metal,S.metal).nome:"a combinar"]);
+ if(A.metal){L.push(["Formato",FMT.find(f=>f.id===S.fmt).nome]);L.push(["Cor do metalizado",S.metal?porId(D.metal,S.metal).nome:"a combinar"])}
+ else L.push([S.arr==="alegra"?"Cores de látex":"Cores dos detalhes",nm(S.latex)]);
+ L.push(["Nome ou frase",$("frase").value.trim()||"a combinar"]);
+ [...document.querySelectorAll(".extra-in")].forEach((i,n)=>{if(i.value.trim())L.push(["Frase extra "+(n+1),i.value.trim()])});
+ if(S.extra)L.push(["Frases a mais",S.extra+" (+ "+brl(S.extra*18)+")"]);
+ const ads=addList().filter(x=>S.add[x.id]).map(x=>S.add[x.id]+"x "+x.n);L.push(["Adicionais",ads.join(", ")||"nenhum"]);
+ const ent=document.querySelector("input[name=ent]:checked").value;
+ L.push(["Retirada ou entrega",ent==="Entrega"?"Entrega"+($("end").value.trim()?": "+$("end").value.trim():" (falta o endereço)"):"Vou retirar"]);
+ L.push(["Seu nome",$("nome").value.trim()||"(falta preencher)"]);
+ L.push(["Data do evento",$("data").value?$("data").value.split("-").reverse().join("/"):"a combinar"]);
+ L.push(["Total",brl(total())]);
+ L.forEach(([k,v],n)=>{const li=document.createElement("li");if(n===L.length-1)li.className="tt";const x=document.createElement("span");x.textContent=k;const y=document.createElement("span");y.textContent=v;li.appendChild(x);li.appendChild(y);u.appendChild(li)})}
+function totalizar(){$("total").textContent=brl(total());resumo()}
+document.addEventListener("input",()=>{if(S.arr)resumo()});
+document.addEventListener("change",()=>{if(S.arr)resumo()});
 document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{S.extra=Math.max(0,Math.min(5,S.extra+Number(b.dataset.extra)));render()});
 document.querySelectorAll("input[name=ent]").forEach(r=>r.onchange=()=>{$("bl-end").hidden=r.value!=="Entrega"||!r.checked});
 $("enviar").onclick=()=>{
